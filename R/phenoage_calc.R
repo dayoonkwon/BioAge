@@ -16,6 +16,7 @@ surv_form = function(x){
 #' @param orig TRUE to compute the origianl Phenotypic Age.
 #' @return An object of class "phenoage". This object is a list with two elements (data and fit). The dataset can be drawn by typing 'data'. The model can be drawn by typing 'fit'.
 #' @examples
+#' \donttest{
 #' #Train using the NHANES III
 #' train = phenoage_calc(NHANES3,
 #'                       biomarkers = c("albumin_gL","lymph","mcv","glucose_mmol",
@@ -30,6 +31,7 @@ surv_form = function(x){
 #' #Extract phenoage dataset
 #' data = phenoage$data
 #'
+#' }
 #'
 #' @export
 #' @import flexsurv

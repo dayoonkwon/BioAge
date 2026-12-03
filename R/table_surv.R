@@ -34,6 +34,14 @@ surv_res = function (dat, agevar, covar) {
 #' @param label A character vector indicating the labels of the biological aging measures.
 #' @note Chronological age, gender, and race/ethnicity variables need to be named "age", "gender", and "race".
 #' @examples
+#' \donttest{
+#' bm = c("albumin","alp","lncrp","totchol","lncreat","hba1c","sbp","bun","uap","lymph","mcv","wbc")
+#' hd = hd_nhanes(biomarkers = bm)
+#' kdm = kdm_nhanes(biomarkers = bm)
+#' phenoage = phenoage_nhanes(biomarkers = c("albumin_gL","alp","lncrp","totchol","lncreat_umol",
+#'                                           "hba1c","sbp","bun","uap","lymph","mcv","wbc"))
+#' data = merge(merge(hd$data, kdm$data), phenoage$data)
+#'
 #' table1 = table_surv(data,
 #'                     agevar = c("kdm_advance0","phenoage_advance0",
 #'                                "kdm_advance","phenoage_advance",
@@ -46,6 +54,7 @@ surv_res = function (dat, agevar, covar) {
 #'                     "Log\nHomeostatic\nDysregulation"))
 #'
 #' table1
+#' }
 #'
 #' @export
 #' @import dplyr
@@ -85,17 +94,24 @@ table_surv = function (data, agevar, label) {
 
   colnames(table) = c("sample",label)
 
+  #row-group labels and counts, computed from the strata actually present
+  k = 2 # rows per stratum: n and hazard ratio
+  rgroup = c("Full Sample", label_gender(names(dat_gender)),
+             label_race(names(dat_race)), "Aged 65 and Younger")
+  n.rgroup = rep(k, length(rgroup))
+  n.tspanner = k * c(1, length(dat_gender), length(dat_race), 1)
+
   #make final table
   htmlTable::htmlTable(table[,-1],
                        rnames = table$sample,
-                       align = "llllll",
-                       rgroup = c("Full Sample", "Men", "Women", "White", "Black", "Other", "Aged 65 and Younger"),
-                       n.rgroup = c(2,2,2,2,2,2,2),
+                       align = strrep("l", ncol(table) - 1),
+                       rgroup = rgroup,
+                       n.rgroup = n.rgroup,
                        tspanner = c("Hazard Ratio (95% CI)",
                                     "Stratified by Gender",
                                     "Stratified by Race",
                                     "People Aged 65 and Younger"),
-                       n.tspanner = c(2,4,6,2),
+                       n.tspanner = n.tspanner,
                        cnames = colnames(table),
                        css.rgroup = "font-weight: 900; text-align: left; font-size: .83em;",
                        css.tspanner = "font-weight: 900; text-align: center; font-size: .83em;",

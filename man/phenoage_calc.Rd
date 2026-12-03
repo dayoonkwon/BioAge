@@ -25,6 +25,7 @@ Project Phenotypic Age algorithm onto new data.
 Projecting Phenotypic Age algorithm onto new data.
 }
 \examples{
+\donttest{
 #Train using the NHANES III
 train = phenoage_calc(NHANES3,
                       biomarkers = c("albumin_gL","lymph","mcv","glucose_mmol",
@@ -39,5 +40,6 @@ phenoage = phenoage_calc(NHANES4,
 #Extract phenoage dataset
 data = phenoage$data
 
+}
 
 }

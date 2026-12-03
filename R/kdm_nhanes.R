@@ -5,12 +5,14 @@
 #' @param biomarkers A character vector indicating the names of the biomarkers included in the KDM Biological Age algorithm.
 #' @return An object of class "kdm". This object is a list with two elements (data and fit). The dataset can be drawn by typing 'data'. The model can be drawn by typing 'fit'.
 #' @examples
+#' \donttest{
 #' #KDM using NHANES
 #' kdm = kdm_nhanes(biomarkers=c("fev","sbp","totchol","hba1c","albumin","creat","lncrp","alp","bun"))
 #'
 #' #Extract KDM dataset
 #' data = kdm$data
 #'
+#' }
 #'
 #' @export
 #' @import dplyr

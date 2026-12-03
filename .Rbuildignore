@@ -1,2 +1,12 @@
 ^.*\.Rproj$
 ^\.Rproj\.user$
+^data-raw$
+^README\.Rmd$
+^README\.html$
+^LICENSE\.md$
+^cdc_inputs$
+^data_old$
+^.*\.log$
+^.*\.diff$
+^vignettes/.*\.pdf$
+^Rplots\.pdf$

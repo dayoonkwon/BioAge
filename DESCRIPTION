@@ -1,18 +1,24 @@
 Type: Package
 Package: BioAge
 Title: Biological Age Calculations Using Several Biomarker Algorithms
-Version: 0.1.0
-Author: Dayoon Kwon, Daniel Belsky
-Maintainer: Dayoon Kwon <dayoonk@ucla.edu>
-Description: This package measures biological aging using data from the
-    National Health and Nutrition Examination Survey (NHANES). The package
-    uses published biomarker algorithms to calculate three biological
-    aging measures: Klemera-Doubal Method biological age, phenotypic age,
-    and homeostatic dysregulation.
+Version: 0.2.0
+Authors@R: c(
+    person("Dayoon", "Kwon", email = "dayoonk@ucla.edu", role = c("aut", "cre")),
+    person("Daniel", "Belsky", role = "aut"))
+Description: Measures biological aging using data from the National Health
+    and Nutrition Examination Survey (NHANES). Uses published biomarker
+    algorithms to calculate three biological aging measures:
+    Klemera-Doubal Method biological age, phenotypic age, and homeostatic
+    dysregulation (Kwon and Belsky (2021) <doi:10.1007/s11357-021-00480-5>).
 License: GPL-3
 Depends: 
     R (>= 3.5)
 Imports:
+    grDevices,
+    KernSmooth,
+    graphics,
+    stats,
+    utils,
     broom,
     dplyr,
     flexsurv,
@@ -28,4 +34,7 @@ VignetteBuilder:
     knitr
 Encoding: UTF-8
 LazyData: true
-RoxygenNote: 7.2.3
+LazyDataCompression: xz
+URL: https://github.com/dayoonkwon/BioAge
+BugReports: https://github.com/dayoonkwon/BioAge/issues
+Config/roxygen2/version: 8.1.2

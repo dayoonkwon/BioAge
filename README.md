@@ -28,11 +28,12 @@ devtools::install_github("dayoonkwon/BioAge")
 ## Example
 
 This serves as an example of training biological aging measures using
-the NHANES III (1988 - 1994) and projecting into NHANES IV (1999 - 2018)
-dataset. It also provides documentation for fit parameters contained in
-the `BioAge` package. The cleaned NHANES dataset is loaded as the
-dataset `NHANES3` and `NHANES4`. The original KDM bioage and phenoage
-values are saved as `kdm0` and `phenoage0` as part of NHANES dataset.
+the NHANES III (1988 - 1994) and projecting into NHANES IV (1999 - 2018
+and 2021 - 2023) dataset. It also provides documentation for fit
+parameters contained in the `BioAge` package. The cleaned NHANES dataset
+is loaded as the dataset `NHANES3` and `NHANES4`. The original KDM
+bioage and phenoage values are saved as `kdm0` and `phenoage0` as part
+of NHANES dataset.
 
 ``` r
 library(BioAge) #topic of example
@@ -125,8 +126,8 @@ axis_type = c(
   "kdm_advance0"="float",
   "phenoage_advance0"="float",
   "kdm_advance"="float",
-  "phenoage_advance"="flot",
-  "hd"="flot",
+  "phenoage_advance"="float",
+  "hd"="float",
   "hd_log"="float")
 
 #plot BAA corplot
@@ -237,32 +238,32 @@ Full Sample
 
 <td style="width: 300px; font-size: .83em; text-align: left;">
 
-8234
+8233
 </td>
 
 <td style="width: 300px; font-size: .83em; text-align: left;">
 
-27837
+37512
 </td>
 
 <td style="width: 300px; font-size: .83em; text-align: left;">
 
-38770
+48762
 </td>
 
 <td style="width: 300px; font-size: .83em; text-align: left;">
 
-26580
+35885
 </td>
 
 <td style="width: 300px; font-size: .83em; text-align: left;">
 
-26580
+35885
 </td>
 
 <td style="width: 300px; font-size: .83em; text-align: left;">
 
-26580
+35885
 </td>
 
 </tr>
@@ -276,32 +277,32 @@ Full Sample
 
 <td style="width: 300px; font-size: .83em; text-align: left;">
 
-1.36 (1.2, 1.55)
+1.48 (1.37, 1.61)
 </td>
 
 <td style="width: 300px; font-size: .83em; text-align: left;">
 
-1.47 (1.42, 1.51)
+1.48 (1.45, 1.52)
 </td>
 
 <td style="width: 300px; font-size: .83em; text-align: left;">
 
-1.26 (1.22, 1.3)
+1.28 (1.25, 1.31)
 </td>
 
 <td style="width: 300px; font-size: .83em; text-align: left;">
 
-1.43 (1.37, 1.49)
+1.44 (1.4, 1.49)
 </td>
 
 <td style="width: 300px; font-size: .83em; text-align: left;">
 
-1.35 (1.3, 1.4)
+1.34 (1.3, 1.38)
 </td>
 
 <td style="width: 300px; font-size: .83em; text-align: left;">
 
-1.44 (1.38, 1.51)
+1.45 (1.4, 1.5)
 </td>
 
 </tr>
@@ -333,32 +334,32 @@ Men
 
 <td style="width: 300px; font-size: .83em; text-align: left;">
 
-4114
+4113
 </td>
 
 <td style="width: 300px; font-size: .83em; text-align: left;">
 
-13421
+18069
 </td>
 
 <td style="width: 300px; font-size: .83em; text-align: left;">
 
-18721
+23529
 </td>
 
 <td style="width: 300px; font-size: .83em; text-align: left;">
 
-12879
+17376
 </td>
 
 <td style="width: 300px; font-size: .83em; text-align: left;">
 
-12879
+17376
 </td>
 
 <td style="width: 300px; font-size: .83em; text-align: left;">
 
-12879
+17376
 </td>
 
 </tr>
@@ -372,32 +373,32 @@ Men
 
 <td style="width: 300px; font-size: .83em; text-align: left;">
 
-1.44 (1.23, 1.69)
+1.5 (1.36, 1.66)
 </td>
 
 <td style="width: 300px; font-size: .83em; text-align: left;">
 
-1.44 (1.38, 1.5)
+1.47 (1.42, 1.52)
 </td>
 
 <td style="width: 300px; font-size: .83em; text-align: left;">
 
-1.27 (1.22, 1.33)
+1.33 (1.29, 1.37)
 </td>
 
 <td style="width: 300px; font-size: .83em; text-align: left;">
 
-1.41 (1.34, 1.49)
+1.46 (1.4, 1.52)
 </td>
 
 <td style="width: 300px; font-size: .83em; text-align: left;">
 
-1.32 (1.26, 1.38)
+1.32 (1.28, 1.37)
 </td>
 
 <td style="width: 300px; font-size: .83em; text-align: left;">
 
-1.4 (1.32, 1.49)
+1.42 (1.35, 1.48)
 </td>
 
 </tr>
@@ -425,27 +426,27 @@ Women
 
 <td style="width: 300px; font-size: .83em; text-align: left;">
 
-14416
+19443
 </td>
 
 <td style="width: 300px; font-size: .83em; text-align: left;">
 
-20049
+25233
 </td>
 
 <td style="width: 300px; font-size: .83em; text-align: left;">
 
-13701
+18509
 </td>
 
 <td style="width: 300px; font-size: .83em; text-align: left;">
 
-13701
+18509
 </td>
 
 <td style="width: 300px; font-size: .83em; text-align: left;">
 
-13701
+18509
 </td>
 
 </tr>
@@ -459,32 +460,32 @@ Women
 
 <td style="width: 300px; font-size: .83em; text-align: left;">
 
-1.23 (0.98, 1.54)
+1.45 (1.28, 1.65)
 </td>
 
 <td style="width: 300px; font-size: .83em; text-align: left;">
 
-1.52 (1.45, 1.6)
+1.51 (1.45, 1.57)
 </td>
 
 <td style="width: 300px; font-size: .83em; text-align: left;">
 
-1.23 (1.17, 1.3)
+1.22 (1.18, 1.26)
 </td>
 
 <td style="width: 300px; font-size: .83em; text-align: left;">
 
-1.46 (1.37, 1.55)
+1.42 (1.35, 1.48)
 </td>
 
 <td style="width: 300px; font-size: .83em; text-align: left;">
 
-1.39 (1.32, 1.48)
+1.36 (1.31, 1.42)
 </td>
 
 <td style="width: 300px; font-size: .83em; text-align: left;">
 
-1.53 (1.41, 1.66)
+1.5 (1.41, 1.59)
 </td>
 
 </tr>
@@ -516,32 +517,32 @@ White
 
 <td style="width: 300px; font-size: .83em; text-align: left;">
 
-3937
+3936
 </td>
 
 <td style="width: 300px; font-size: .83em; text-align: left;">
 
-13958
+17298
 </td>
 
 <td style="width: 300px; font-size: .83em; text-align: left;">
 
-18375
+21789
 </td>
 
 <td style="width: 300px; font-size: .83em; text-align: left;">
 
-13447
+16680
 </td>
 
 <td style="width: 300px; font-size: .83em; text-align: left;">
 
-13447
+16680
 </td>
 
 <td style="width: 300px; font-size: .83em; text-align: left;">
 
-13447
+16680
 </td>
 
 </tr>
@@ -555,32 +556,32 @@ White
 
 <td style="width: 300px; font-size: .83em; text-align: left;">
 
-1.44 (1.21, 1.72)
+1.49 (1.34, 1.66)
 </td>
 
 <td style="width: 300px; font-size: .83em; text-align: left;">
 
-1.54 (1.47, 1.6)
+1.52 (1.47, 1.57)
 </td>
 
 <td style="width: 300px; font-size: .83em; text-align: left;">
 
-1.27 (1.22, 1.33)
+1.27 (1.24, 1.32)
 </td>
 
 <td style="width: 300px; font-size: .83em; text-align: left;">
 
-1.49 (1.42, 1.58)
+1.47 (1.41, 1.53)
 </td>
 
 <td style="width: 300px; font-size: .83em; text-align: left;">
 
-1.42 (1.35, 1.49)
+1.39 (1.34, 1.45)
 </td>
 
 <td style="width: 300px; font-size: .83em; text-align: left;">
 
-1.52 (1.43, 1.63)
+1.5 (1.43, 1.57)
 </td>
 
 </tr>
@@ -608,27 +609,27 @@ Black
 
 <td style="width: 300px; font-size: .83em; text-align: left;">
 
-5176
+7215
 </td>
 
 <td style="width: 300px; font-size: .83em; text-align: left;">
 
-7673
+9811
 </td>
 
 <td style="width: 300px; font-size: .83em; text-align: left;">
 
-4851
+6809
 </td>
 
 <td style="width: 300px; font-size: .83em; text-align: left;">
 
-4851
+6809
 </td>
 
 <td style="width: 300px; font-size: .83em; text-align: left;">
 
-4851
+6809
 </td>
 
 </tr>
@@ -642,32 +643,32 @@ Black
 
 <td style="width: 300px; font-size: .83em; text-align: left;">
 
-1.51 (1.15, 1.99)
+1.62 (1.37, 1.92)
 </td>
 
 <td style="width: 300px; font-size: .83em; text-align: left;">
 
-1.37 (1.28, 1.47)
+1.41 (1.34, 1.49)
 </td>
 
 <td style="width: 300px; font-size: .83em; text-align: left;">
 
-1.23 (1.16, 1.32)
+1.28 (1.22, 1.34)
 </td>
 
 <td style="width: 300px; font-size: .83em; text-align: left;">
 
-1.36 (1.26, 1.48)
+1.37 (1.29, 1.45)
 </td>
 
 <td style="width: 300px; font-size: .83em; text-align: left;">
 
-1.33 (1.23, 1.43)
+1.34 (1.26, 1.42)
 </td>
 
 <td style="width: 300px; font-size: .83em; text-align: left;">
 
-1.47 (1.31, 1.64)
+1.48 (1.36, 1.62)
 </td>
 
 </tr>
@@ -695,27 +696,27 @@ Other
 
 <td style="width: 300px; font-size: .83em; text-align: left;">
 
-8703
+12999
 </td>
 
 <td style="width: 300px; font-size: .83em; text-align: left;">
 
-12722
+17162
 </td>
 
 <td style="width: 300px; font-size: .83em; text-align: left;">
 
-8282
+12396
 </td>
 
 <td style="width: 300px; font-size: .83em; text-align: left;">
 
-8282
+12396
 </td>
 
 <td style="width: 300px; font-size: .83em; text-align: left;">
 
-8282
+12396
 </td>
 
 </tr>
@@ -729,32 +730,32 @@ Other
 
 <td style="width: 300px; font-size: .83em; text-align: left;">
 
-1.21 (0.89, 1.65)
+1.6 (1.32, 1.94)
 </td>
 
 <td style="width: 300px; font-size: .83em; text-align: left;">
 
-1.37 (1.28, 1.48)
+1.46 (1.38, 1.54)
 </td>
 
 <td style="width: 300px; font-size: .83em; text-align: left;">
 
-1.21 (1.13, 1.29)
+1.28 (1.21, 1.34)
 </td>
 
 <td style="width: 300px; font-size: .83em; text-align: left;">
 
-1.3 (1.19, 1.42)
+1.41 (1.32, 1.51)
 </td>
 
 <td style="width: 300px; font-size: .83em; text-align: left;">
 
-1.23 (1.14, 1.33)
+1.3 (1.22, 1.37)
 </td>
 
 <td style="width: 300px; font-size: .83em; text-align: left;">
 
-1.27 (1.15, 1.4)
+1.38 (1.28, 1.49)
 </td>
 
 </tr>
@@ -791,27 +792,27 @@ Aged 65 and Younger
 
 <td style="width: 300px; font-size: .83em; text-align: left;">
 
-21252
+28690
 </td>
 
 <td style="width: 300px; font-size: .83em; text-align: left;">
 
-29873
+37528
 </td>
 
 <td style="width: 300px; font-size: .83em; text-align: left;">
 
-20344
+27510
 </td>
 
 <td style="width: 300px; font-size: .83em; text-align: left;">
 
-20344
+27510
 </td>
 
 <td style="width: 300px; font-size: .83em; text-align: left;">
 
-20344
+27510
 </td>
 
 </tr>
@@ -825,32 +826,32 @@ Aged 65 and Younger
 
 <td style="width: 300px; font-size: .83em; border-bottom: 2px solid grey; text-align: left;">
 
-1.27 (1.06, 1.53)
+1.66 (1.48, 1.85)
 </td>
 
 <td style="width: 300px; font-size: .83em; border-bottom: 2px solid grey; text-align: left;">
 
-1.61 (1.52, 1.7)
+1.64 (1.57, 1.72)
 </td>
 
 <td style="width: 300px; font-size: .83em; border-bottom: 2px solid grey; text-align: left;">
 
-1.39 (1.3, 1.47)
+1.48 (1.42, 1.54)
 </td>
 
 <td style="width: 300px; font-size: .83em; border-bottom: 2px solid grey; text-align: left;">
 
-1.51 (1.41, 1.61)
+1.6 (1.52, 1.68)
 </td>
 
 <td style="width: 300px; font-size: .83em; border-bottom: 2px solid grey; text-align: left;">
 
-1.45 (1.36, 1.54)
+1.49 (1.42, 1.56)
 </td>
 
 <td style="width: 300px; font-size: .83em; border-bottom: 2px solid grey; text-align: left;">
 
-1.54 (1.42, 1.67)
+1.62 (1.53, 1.72)
 </td>
 
 </tr>
@@ -897,7 +898,7 @@ Age algorithm (left-most column) was projected onto data from NHANES
 2007-2010 only because other NHANES IV waves did not include spirometry
 measurements. The original Levine Phenotypic Age algorithm (second
 column from left) was projected onto data from NHANES 1999-2010 and
-2015-2018 only because the intervening waves did not include CRP
+2015-2023 only because the intervening waves did not include CRP
 measurements. Walk speed was measured only in NHANES 1999-2002 and is
 available only for participants aged 50 and older. Grip strength was
 measured only in NHANES 2011-2014.
@@ -989,17 +990,17 @@ Full Sample
 
 <td style="width: 600px; font-size: 0.77em; text-align: left;">
 
-0.18 (0.17, 0.19)
+0.19 (0.18, 0.2)
 </td>
 
 <td style="width: 600px; font-size: 0.77em; text-align: left;">
 
-0.23 (0.21, 0.24)
+0.24 (0.23, 0.25)
 </td>
 
 <td style="width: 600px; font-size: 0.77em; text-align: left;">
 
-0.23 (0.22, 0.24)
+0.24 (0.23, 0.25)
 </td>
 
 </tr>
@@ -1018,7 +1019,7 @@ Full Sample
 
 <td style="width: 600px; font-size: 0.77em; text-align: left;">
 
-0.17 (0.15, 0.19)
+0.17 (0.16, 0.19)
 </td>
 
 <td style="width: 600px; font-size: 0.77em; text-align: left;">
@@ -1038,7 +1039,7 @@ Full Sample
 
 <td style="width: 600px; font-size: 0.77em; text-align: left;">
 
-0.12 (0.11, 0.14)
+0.13 (0.11, 0.14)
 </td>
 
 </tr>
@@ -1062,22 +1063,22 @@ Full Sample
 
 <td style="width: 600px; font-size: 0.77em; text-align: left;">
 
-0.08 (0.05, 0.11)
+0.08 (0.05, 0.1)
 </td>
 
 <td style="width: 600px; font-size: 0.77em; text-align: left;">
 
-0.15 (0.12, 0.18)
+0.15 (0.12, 0.17)
 </td>
 
 <td style="width: 600px; font-size: 0.77em; text-align: left;">
 
-0.15 (0.12, 0.18)
+0.14 (0.12, 0.17)
 </td>
 
 <td style="width: 600px; font-size: 0.77em; text-align: left;">
 
-0.17 (0.14, 0.2)
+0.17 (0.13, 0.2)
 </td>
 
 </tr>
@@ -1158,22 +1159,22 @@ Men
 
 <td style="width: 600px; font-size: 0.77em; text-align: left;">
 
-0.16 (0.15, 0.17)
+0.16 (0.14, 0.17)
 </td>
 
 <td style="width: 600px; font-size: 0.77em; text-align: left;">
 
-0.18 (0.17, 0.2)
+0.19 (0.18, 0.21)
 </td>
 
 <td style="width: 600px; font-size: 0.77em; text-align: left;">
 
-0.21 (0.2, 0.23)
+0.22 (0.21, 0.24)
 </td>
 
 <td style="width: 600px; font-size: 0.77em; text-align: left;">
 
-0.22 (0.2, 0.24)
+0.23 (0.21, 0.24)
 </td>
 
 </tr>
@@ -1187,7 +1188,7 @@ Men
 
 <td style="width: 600px; font-size: 0.77em; text-align: left;">
 
-0.12 (0.08, 0.15)
+0.12 (0.08, 0.16)
 </td>
 
 <td style="width: 600px; font-size: 0.77em; text-align: left;">
@@ -1231,7 +1232,7 @@ Men
 
 <td style="width: 600px; font-size: 0.77em; text-align: left;">
 
-0.16 (0.12, 0.2)
+0.16 (0.13, 0.2)
 </td>
 
 <td style="width: 600px; font-size: 0.77em; text-align: left;">
@@ -1241,7 +1242,7 @@ Men
 
 <td style="width: 600px; font-size: 0.77em; text-align: left;">
 
-0.11 (0.07, 0.14)
+0.1 (0.07, 0.14)
 </td>
 
 <td style="width: 600px; font-size: 0.77em; text-align: left;">
@@ -1251,7 +1252,7 @@ Men
 
 <td style="width: 600px; font-size: 0.77em; text-align: left;">
 
-0.14 (0.1, 0.18)
+0.13 (0.09, 0.17)
 </td>
 
 </tr>
@@ -1313,32 +1314,32 @@ Women
 
 <td style="width: 600px; font-size: 0.77em; text-align: left;">
 
-0.28 (0.25, 0.31)
+0.27 (0.24, 0.3)
 </td>
 
 <td style="width: 600px; font-size: 0.77em; text-align: left;">
 
-0.22 (0.2, 0.23)
+0.21 (0.2, 0.23)
 </td>
 
 <td style="width: 600px; font-size: 0.77em; text-align: left;">
 
-0.13 (0.12, 0.15)
+0.14 (0.12, 0.15)
 </td>
 
 <td style="width: 600px; font-size: 0.77em; text-align: left;">
 
-0.17 (0.15, 0.19)
+0.19 (0.17, 0.2)
 </td>
 
 <td style="width: 600px; font-size: 0.77em; text-align: left;">
 
-0.24 (0.22, 0.26)
+0.26 (0.24, 0.27)
 </td>
 
 <td style="width: 600px; font-size: 0.77em; text-align: left;">
 
-0.24 (0.23, 0.26)
+0.26 (0.24, 0.28)
 </td>
 
 </tr>
@@ -1406,17 +1407,17 @@ Women
 
 <td style="width: 600px; font-size: 0.77em; text-align: left;">
 
-0.19 (0.14, 0.23)
+0.19 (0.15, 0.23)
 </td>
 
 <td style="width: 600px; font-size: 0.77em; text-align: left;">
 
-0.18 (0.13, 0.22)
+0.17 (0.13, 0.22)
 </td>
 
 <td style="width: 600px; font-size: 0.77em; text-align: left;">
 
-0.21 (0.16, 0.26)
+0.2 (0.15, 0.26)
 </td>
 
 </tr>
@@ -1492,7 +1493,7 @@ White
 
 <td style="width: 600px; font-size: 0.77em; text-align: left;">
 
-0.27 (0.25, 0.28)
+0.27 (0.26, 0.28)
 </td>
 
 <td style="width: 600px; font-size: 0.77em; text-align: left;">
@@ -1502,17 +1503,17 @@ White
 
 <td style="width: 600px; font-size: 0.77em; text-align: left;">
 
-0.25 (0.23, 0.26)
+0.26 (0.24, 0.27)
 </td>
 
 <td style="width: 600px; font-size: 0.77em; text-align: left;">
 
-0.24 (0.23, 0.26)
+0.25 (0.24, 0.27)
 </td>
 
 <td style="width: 600px; font-size: 0.77em; text-align: left;">
 
-0.24 (0.23, 0.26)
+0.25 (0.24, 0.27)
 </td>
 
 </tr>
@@ -1551,7 +1552,7 @@ White
 
 <td style="width: 600px; font-size: 0.77em; text-align: left;">
 
-0.13 (0.11, 0.16)
+0.14 (0.11, 0.16)
 </td>
 
 </tr>
@@ -1570,7 +1571,7 @@ White
 
 <td style="width: 600px; font-size: 0.77em; text-align: left;">
 
-0.25 (0.21, 0.28)
+0.24 (0.2, 0.28)
 </td>
 
 <td style="width: 600px; font-size: 0.77em; text-align: left;">
@@ -1580,7 +1581,7 @@ White
 
 <td style="width: 600px; font-size: 0.77em; text-align: left;">
 
-0.18 (0.15, 0.22)
+0.18 (0.14, 0.22)
 </td>
 
 <td style="width: 600px; font-size: 0.77em; text-align: left;">
@@ -1614,7 +1615,7 @@ White
 
 <td style="width: 600px; font-size: 0.77em; text-align: left;">
 
--0.03 (-0.06, 0)
+-0.03 (-0.05, 0)
 </td>
 
 <td style="width: 600px; font-size: 0.77em; text-align: left;">
@@ -1652,17 +1653,7 @@ Black
 
 <td style="width: 600px; font-size: 0.77em; text-align: left;">
 
-0.18 (0.13, 0.22)
-</td>
-
-<td style="width: 600px; font-size: 0.77em; text-align: left;">
-
-0.17 (0.14, 0.19)
-</td>
-
-<td style="width: 600px; font-size: 0.77em; text-align: left;">
-
-0.15 (0.13, 0.17)
+0.17 (0.13, 0.22)
 </td>
 
 <td style="width: 600px; font-size: 0.77em; text-align: left;">
@@ -1672,7 +1663,17 @@ Black
 
 <td style="width: 600px; font-size: 0.77em; text-align: left;">
 
-0.2 (0.17, 0.22)
+0.14 (0.13, 0.16)
+</td>
+
+<td style="width: 600px; font-size: 0.77em; text-align: left;">
+
+0.16 (0.14, 0.18)
+</td>
+
+<td style="width: 600px; font-size: 0.77em; text-align: left;">
+
+0.19 (0.17, 0.22)
 </td>
 
 <td style="width: 600px; font-size: 0.77em; text-align: left;">
@@ -1696,7 +1697,7 @@ Black
 
 <td style="width: 600px; font-size: 0.77em; text-align: left;">
 
-0.13 (0.1, 0.17)
+0.14 (0.1, 0.17)
 </td>
 
 <td style="width: 600px; font-size: 0.77em; text-align: left;">
@@ -1706,7 +1707,7 @@ Black
 
 <td style="width: 600px; font-size: 0.77em; text-align: left;">
 
-0.11 (0.08, 0.15)
+0.12 (0.08, 0.15)
 </td>
 
 <td style="width: 600px; font-size: 0.77em; text-align: left;">
@@ -1822,7 +1823,7 @@ Other
 
 <td style="width: 600px; font-size: 0.77em; text-align: left;">
 
-0.15 (0.13, 0.17)
+0.14 (0.13, 0.16)
 </td>
 
 <td style="width: 600px; font-size: 0.77em; text-align: left;">
@@ -1832,17 +1833,17 @@ Other
 
 <td style="width: 600px; font-size: 0.77em; text-align: left;">
 
-0.13 (0.11, 0.15)
+0.14 (0.13, 0.16)
 </td>
 
 <td style="width: 600px; font-size: 0.77em; text-align: left;">
 
-0.17 (0.15, 0.19)
+0.18 (0.16, 0.2)
 </td>
 
 <td style="width: 600px; font-size: 0.77em; text-align: left;">
 
-0.17 (0.15, 0.19)
+0.19 (0.17, 0.21)
 </td>
 
 </tr>
@@ -1861,17 +1862,17 @@ Other
 
 <td style="width: 600px; font-size: 0.77em; text-align: left;">
 
-0.15 (0.12, 0.18)
+0.16 (0.13, 0.19)
 </td>
 
 <td style="width: 600px; font-size: 0.77em; text-align: left;">
 
-0.09 (0.06, 0.11)
+0.09 (0.07, 0.12)
 </td>
 
 <td style="width: 600px; font-size: 0.77em; text-align: left;">
 
-0.12 (0.09, 0.15)
+0.12 (0.09, 0.16)
 </td>
 
 <td style="width: 600px; font-size: 0.77em; text-align: left;">
@@ -1881,7 +1882,7 @@ Other
 
 <td style="width: 600px; font-size: 0.77em; text-align: left;">
 
-0.12 (0.08, 0.15)
+0.12 (0.08, 0.16)
 </td>
 
 </tr>
@@ -1900,12 +1901,12 @@ Other
 
 <td style="width: 600px; font-size: 0.77em; text-align: left;">
 
-0.15 (0.09, 0.21)
+0.16 (0.1, 0.22)
 </td>
 
 <td style="width: 600px; font-size: 0.77em; text-align: left;">
 
-0.02 (-0.04, 0.07)
+0.01 (-0.04, 0.06)
 </td>
 
 <td style="width: 600px; font-size: 0.77em; text-align: left;">
@@ -1920,7 +1921,7 @@ Other
 
 <td style="width: 600px; font-size: 0.77em; text-align: left;">
 
-0.07 (0.01, 0.14)
+0.07 (0.01, 0.13)
 </td>
 
 </tr>
@@ -1996,27 +1997,27 @@ Age 20-40
 
 <td style="width: 600px; font-size: 0.77em; text-align: left;">
 
-0.19 (0.17, 0.21)
+0.17 (0.15, 0.19)
 </td>
 
 <td style="width: 600px; font-size: 0.77em; text-align: left;">
 
-0.15 (0.13, 0.17)
+0.14 (0.12, 0.16)
 </td>
 
 <td style="width: 600px; font-size: 0.77em; text-align: left;">
 
-0.12 (0.1, 0.14)
+0.13 (0.11, 0.15)
 </td>
 
 <td style="width: 600px; font-size: 0.77em; text-align: left;">
 
-0.19 (0.16, 0.22)
+0.2 (0.17, 0.22)
 </td>
 
 <td style="width: 600px; font-size: 0.77em; text-align: left;">
 
-0.15 (0.13, 0.18)
+0.16 (0.14, 0.18)
 </td>
 
 </tr>
@@ -2035,7 +2036,7 @@ Age 20-40
 
 <td style="width: 600px; font-size: 0.77em; text-align: left;">
 
-0.11 (0.06, 0.17)
+0.12 (0.06, 0.17)
 </td>
 
 <td style="width: 600px; font-size: 0.77em; text-align: left;">
@@ -2055,7 +2056,7 @@ Age 20-40
 
 <td style="width: 600px; font-size: 0.77em; text-align: left;">
 
-0.06 (0, 0.12)
+0.06 (0, 0.11)
 </td>
 
 </tr>
@@ -2161,7 +2162,7 @@ Age 40-60
 
 <td style="width: 600px; font-size: 0.77em; text-align: left;">
 
-0.26 (0.24, 0.28)
+0.25 (0.24, 0.27)
 </td>
 
 <td style="width: 600px; font-size: 0.77em; text-align: left;">
@@ -2171,17 +2172,17 @@ Age 40-60
 
 <td style="width: 600px; font-size: 0.77em; text-align: left;">
 
-0.22 (0.2, 0.24)
+0.22 (0.21, 0.24)
 </td>
 
 <td style="width: 600px; font-size: 0.77em; text-align: left;">
 
-0.28 (0.26, 0.3)
+0.29 (0.27, 0.31)
 </td>
 
 <td style="width: 600px; font-size: 0.77em; text-align: left;">
 
-0.28 (0.26, 0.3)
+0.29 (0.27, 0.31)
 </td>
 
 </tr>
@@ -2215,7 +2216,7 @@ Age 40-60
 
 <td style="width: 600px; font-size: 0.77em; text-align: left;">
 
-0.15 (0.1, 0.2)
+0.15 (0.1, 0.19)
 </td>
 
 <td style="width: 600px; font-size: 0.77em; text-align: left;">
@@ -2249,17 +2250,17 @@ Age 40-60
 
 <td style="width: 600px; font-size: 0.77em; text-align: left;">
 
-0.17 (0.13, 0.22)
+0.17 (0.13, 0.21)
 </td>
 
 <td style="width: 600px; font-size: 0.77em; text-align: left;">
 
-0.21 (0.17, 0.26)
+0.2 (0.16, 0.25)
 </td>
 
 <td style="width: 600px; font-size: 0.77em; text-align: left;">
 
-0.22 (0.17, 0.26)
+0.21 (0.16, 0.26)
 </td>
 
 </tr>
@@ -2326,27 +2327,27 @@ Age 60-80
 
 <td style="width: 600px; font-size: 0.77em; text-align: left;">
 
-0.21 (0.19, 0.23)
+0.21 (0.2, 0.23)
 </td>
 
 <td style="width: 600px; font-size: 0.77em; text-align: left;">
 
-0.13 (0.11, 0.14)
+0.13 (0.12, 0.14)
 </td>
 
 <td style="width: 600px; font-size: 0.77em; text-align: left;">
 
-0.2 (0.18, 0.22)
+0.21 (0.2, 0.23)
 </td>
 
 <td style="width: 600px; font-size: 0.77em; text-align: left;">
 
-0.22 (0.2, 0.24)
+0.24 (0.22, 0.25)
 </td>
 
 <td style="width: 600px; font-size: 0.77em; text-align: left;">
 
-0.26 (0.24, 0.28)
+0.28 (0.26, 0.3)
 </td>
 
 </tr>
@@ -2385,7 +2386,7 @@ Age 60-80
 
 <td style="width: 600px; font-size: 0.77em; text-align: left;">
 
-0.12 (0.1, 0.15)
+0.13 (0.11, 0.15)
 </td>
 
 </tr>
@@ -2414,7 +2415,7 @@ Age 60-80
 
 <td style="width: 600px; font-size: 0.77em; text-align: left;">
 
-0.14 (0.1, 0.18)
+0.14 (0.1, 0.17)
 </td>
 
 <td style="width: 600px; font-size: 0.77em; text-align: left;">
@@ -2561,32 +2562,32 @@ Full Sample
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-7886
+7885
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-31077
+36343
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-41211
+46634
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-30235
+35339
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-30235
+35339
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-30235
+35339
 </td>
 
 </tr>
@@ -2600,7 +2601,7 @@ Full Sample
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-2812
+2811
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
@@ -2610,22 +2611,22 @@ Full Sample
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-18022
+18024
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-13512
+13509
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-13512
+13509
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-13512
+13509
 </td>
 
 </tr>
@@ -2644,7 +2645,7 @@ Full Sample
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-3607
+3608
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
@@ -2654,17 +2655,17 @@ Full Sample
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-3531
+3529
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-3531
+3529
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-3531
+3529
 </td>
 
 </tr>
@@ -2688,7 +2689,7 @@ Full Sample
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-9198
+9199
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
@@ -2735,32 +2736,32 @@ Men
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-3974
+3973
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-15213
+17585
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-20226
+22674
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-14849
+17168
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-14849
+17168
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-14849
+17168
 </td>
 
 </tr>
@@ -2774,17 +2775,17 @@ Men
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-1407
+1406
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-6921
+6922
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-8906
+8908
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
@@ -2818,7 +2819,7 @@ Men
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-1795
+1798
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
@@ -2862,7 +2863,7 @@ Men
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-4544
+4545
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
@@ -2905,27 +2906,27 @@ Women
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-15864
+18758
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-20985
+23960
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-15386
+18171
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-15386
+18171
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-15386
+18171
 </td>
 
 </tr>
@@ -2944,7 +2945,7 @@ Women
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-7084
+7083
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
@@ -2954,17 +2955,17 @@ Women
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-6797
+6794
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-6797
+6794
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-6797
+6794
 </td>
 
 </tr>
@@ -2983,7 +2984,7 @@ Women
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-1812
+1810
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
@@ -2993,17 +2994,17 @@ Women
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-1763
+1761
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-1763
+1761
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-1763
+1761
 </td>
 
 </tr>
@@ -3074,32 +3075,32 @@ White
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-3802
+3801
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-14634
+17802
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-18809
+22056
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-14305
+17387
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-14305
+17387
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-14305
+17387
 </td>
 
 </tr>
@@ -3113,17 +3114,17 @@ White
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-1537
+1536
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-7464
+7467
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-9319
+9320
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
@@ -3157,7 +3158,7 @@ White
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-2122
+2123
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
@@ -3201,7 +3202,7 @@ White
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-3844
+3845
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
@@ -3244,27 +3245,27 @@ Black
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-5938
+6538
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-8263
+8888
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-5732
+6299
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-5732
+6299
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-5732
+6299
 </td>
 
 </tr>
@@ -3283,7 +3284,7 @@ Black
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-2486
+2484
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
@@ -3293,17 +3294,17 @@ Black
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-2356
+2354
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-2356
+2354
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-2356
+2354
 </td>
 
 </tr>
@@ -3322,7 +3323,7 @@ Black
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-547
+546
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
@@ -3332,17 +3333,17 @@ Black
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-525
+524
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-525
+524
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-525
+524
 </td>
 
 </tr>
@@ -3409,27 +3410,27 @@ Other
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-10505
+12003
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-14139
+15690
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-10198
+11653
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-10198
+11653
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-10198
+11653
 </td>
 
 </tr>
@@ -3448,27 +3449,27 @@ Other
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-4055
+4054
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-5307
+5308
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-3900
+3899
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-3900
+3899
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-3900
+3899
 </td>
 
 </tr>
@@ -3487,7 +3488,7 @@ Other
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-938
+939
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
@@ -3497,17 +3498,17 @@ Other
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-908
+907
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-908
+907
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-908
+907
 </td>
 
 </tr>
@@ -3583,27 +3584,27 @@ Age 20-40
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-10445
+11782
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-13791
+15156
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-10161
+11445
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-10161
+11445
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-10161
+11445
 </td>
 
 </tr>
@@ -3748,27 +3749,27 @@ Age 40-60
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-9866
+11379
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-13196
+14770
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-9630
+11106
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-9630
+11106
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-9630
+11106
 </td>
 
 </tr>
@@ -3826,7 +3827,7 @@ Age 40-60
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-1017
+1016
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
@@ -3836,17 +3837,17 @@ Age 40-60
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-991
+990
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-991
+990
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-991
+990
 </td>
 
 </tr>
@@ -3908,32 +3909,32 @@ Age 60-80
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-2192
+2191
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-9916
+12330
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-13346
+15830
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-9661
+12004
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-9661
+12004
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-9661
+12004
 </td>
 
 </tr>
@@ -3947,32 +3948,32 @@ Age 60-80
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-2017
+2016
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-9622
+9620
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-12480
+12481
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-9321
+9319
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-9321
+9319
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-9321
+9319
 </td>
 
 </tr>
@@ -3991,7 +3992,7 @@ Age 60-80
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-2133
+2134
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
@@ -4001,17 +4002,17 @@ Age 60-80
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-2092
+2091
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-2092
+2091
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-2092
+2091
 </td>
 
 </tr>
@@ -4035,7 +4036,7 @@ Age 60-80
 
 <td style="width: 600px; font-size: 0.8em; border-bottom: 2px solid grey; text-align: left;">
 
-2811
+2812
 </td>
 
 <td style="width: 600px; font-size: 0.8em; border-bottom: 2px solid grey; text-align: left;">
@@ -4090,7 +4091,7 @@ chronological age and sex. The original KDM Biological Age algorithm
 (left-most column) was projected onto data from NHANES 2007-2010 only
 because other NHANES IV waves did not include spirometry measurements.
 The original Levine Phenotypic Age algorithm (second column from left)
-was projected onto data from NHANES 1999-2010 and 2015-2018 only because
+was projected onto data from NHANES 1999-2010 and 2015-2023 only because
 the intervening waves did not include CRP measurements.
 </td>
 
@@ -4170,27 +4171,27 @@ Full Sample
 
 <td style="width: 600px; font-size: 0.69em; text-align: left;">
 
+-0.06 (-0.07, -0.05)
+</td>
+
+<td style="width: 600px; font-size: 0.69em; text-align: left;">
+
 -0.07 (-0.08, -0.06)
 </td>
 
 <td style="width: 600px; font-size: 0.69em; text-align: left;">
 
--0.06 (-0.07, -0.06)
+-0.09 (-0.1, -0.08)
 </td>
 
 <td style="width: 600px; font-size: 0.69em; text-align: left;">
 
--0.09 (-0.1, -0.07)
+-0.13 (-0.13, -0.12)
 </td>
 
 <td style="width: 600px; font-size: 0.69em; text-align: left;">
 
--0.11 (-0.12, -0.1)
-</td>
-
-<td style="width: 600px; font-size: 0.69em; text-align: left;">
-
--0.11 (-0.12, -0.1)
+-0.12 (-0.13, -0.12)
 </td>
 
 </tr>
@@ -4209,7 +4210,7 @@ Full Sample
 
 <td style="width: 600px; font-size: 0.69em; text-align: left;">
 
--0.11 (-0.12, -0.1)
+-0.1 (-0.11, -0.09)
 </td>
 
 <td style="width: 600px; font-size: 0.69em; text-align: left;">
@@ -4243,17 +4244,17 @@ Full Sample
 
 <td style="width: 600px; font-size: 0.69em; text-align: left;">
 
--0.18 (-0.21, -0.16)
+-0.19 (-0.21, -0.16)
 </td>
 
 <td style="width: 600px; font-size: 0.69em; text-align: left;">
 
--0.14 (-0.15, -0.13)
+-0.13 (-0.14, -0.12)
 </td>
 
 <td style="width: 600px; font-size: 0.69em; text-align: left;">
 
--0.06 (-0.07, -0.05)
+-0.06 (-0.07, -0.06)
 </td>
 
 <td style="width: 600px; font-size: 0.69em; text-align: left;">
@@ -4263,12 +4264,12 @@ Full Sample
 
 <td style="width: 600px; font-size: 0.69em; text-align: left;">
 
--0.12 (-0.13, -0.11)
+-0.13 (-0.14, -0.12)
 </td>
 
 <td style="width: 600px; font-size: 0.69em; text-align: left;">
 
--0.12 (-0.13, -0.11)
+-0.13 (-0.14, -0.12)
 </td>
 
 </tr>
@@ -4305,7 +4306,7 @@ Men
 
 <td style="width: 600px; font-size: 0.69em; text-align: left;">
 
--0.08 (-0.09, -0.06)
+-0.07 (-0.08, -0.06)
 </td>
 
 <td style="width: 600px; font-size: 0.69em; text-align: left;">
@@ -4315,17 +4316,17 @@ Men
 
 <td style="width: 600px; font-size: 0.69em; text-align: left;">
 
--0.09 (-0.11, -0.08)
-</td>
-
-<td style="width: 600px; font-size: 0.69em; text-align: left;">
-
 -0.1 (-0.11, -0.09)
 </td>
 
 <td style="width: 600px; font-size: 0.69em; text-align: left;">
 
--0.1 (-0.11, -0.09)
+-0.12 (-0.13, -0.1)
+</td>
+
+<td style="width: 600px; font-size: 0.69em; text-align: left;">
+
+-0.12 (-0.13, -0.1)
 </td>
 
 </tr>
@@ -4344,7 +4345,7 @@ Men
 
 <td style="width: 600px; font-size: 0.69em; text-align: left;">
 
--0.1 (-0.11, -0.08)
+-0.09 (-0.11, -0.08)
 </td>
 
 <td style="width: 600px; font-size: 0.69em; text-align: left;">
@@ -4354,7 +4355,7 @@ Men
 
 <td style="width: 600px; font-size: 0.69em; text-align: left;">
 
--0.11 (-0.13, -0.1)
+-0.11 (-0.12, -0.09)
 </td>
 
 <td style="width: 600px; font-size: 0.69em; text-align: left;">
@@ -4383,17 +4384,12 @@ Men
 
 <td style="width: 600px; font-size: 0.69em; text-align: left;">
 
--0.12 (-0.13, -0.1)
+-0.11 (-0.13, -0.1)
 </td>
 
 <td style="width: 600px; font-size: 0.69em; text-align: left;">
 
--0.07 (-0.08, -0.05)
-</td>
-
-<td style="width: 600px; font-size: 0.69em; text-align: left;">
-
--0.11 (-0.12, -0.09)
+-0.07 (-0.08, -0.06)
 </td>
 
 <td style="width: 600px; font-size: 0.69em; text-align: left;">
@@ -4403,7 +4399,12 @@ Men
 
 <td style="width: 600px; font-size: 0.69em; text-align: left;">
 
--0.11 (-0.12, -0.1)
+-0.12 (-0.14, -0.11)
+</td>
+
+<td style="width: 600px; font-size: 0.69em; text-align: left;">
+
+-0.12 (-0.14, -0.11)
 </td>
 
 </tr>
@@ -4431,27 +4432,27 @@ Women
 
 <td style="width: 600px; font-size: 0.69em; text-align: left;">
 
--0.08 (-0.1, -0.07)
+-0.07 (-0.08, -0.05)
 </td>
 
 <td style="width: 600px; font-size: 0.69em; text-align: left;">
 
--0.06 (-0.07, -0.04)
+-0.06 (-0.07, -0.05)
 </td>
 
 <td style="width: 600px; font-size: 0.69em; text-align: left;">
 
--0.08 (-0.1, -0.07)
+-0.09 (-0.1, -0.08)
 </td>
 
 <td style="width: 600px; font-size: 0.69em; text-align: left;">
 
--0.12 (-0.13, -0.1)
+-0.13 (-0.14, -0.12)
 </td>
 
 <td style="width: 600px; font-size: 0.69em; text-align: left;">
 
--0.12 (-0.13, -0.1)
+-0.13 (-0.14, -0.12)
 </td>
 
 </tr>
@@ -4470,7 +4471,7 @@ Women
 
 <td style="width: 600px; font-size: 0.69em; text-align: left;">
 
--0.12 (-0.13, -0.11)
+-0.12 (-0.13, -0.1)
 </td>
 
 <td style="width: 600px; font-size: 0.69em; text-align: left;">
@@ -4509,7 +4510,7 @@ Women
 
 <td style="width: 600px; font-size: 0.69em; text-align: left;">
 
--0.15 (-0.17, -0.14)
+-0.15 (-0.16, -0.14)
 </td>
 
 <td style="width: 600px; font-size: 0.69em; text-align: left;">
@@ -4519,17 +4520,17 @@ Women
 
 <td style="width: 600px; font-size: 0.69em; text-align: left;">
 
--0.11 (-0.13, -0.1)
+-0.12 (-0.13, -0.1)
 </td>
 
 <td style="width: 600px; font-size: 0.69em; text-align: left;">
 
--0.13 (-0.14, -0.12)
+-0.14 (-0.15, -0.13)
 </td>
 
 <td style="width: 600px; font-size: 0.69em; text-align: left;">
 
--0.12 (-0.13, -0.11)
+-0.13 (-0.15, -0.12)
 </td>
 
 </tr>
@@ -4566,27 +4567,27 @@ White
 
 <td style="width: 600px; font-size: 0.69em; text-align: left;">
 
--0.14 (-0.15, -0.12)
-</td>
-
-<td style="width: 600px; font-size: 0.69em; text-align: left;">
-
--0.09 (-0.1, -0.08)
-</td>
-
-<td style="width: 600px; font-size: 0.69em; text-align: left;">
-
--0.17 (-0.19, -0.16)
-</td>
-
-<td style="width: 600px; font-size: 0.69em; text-align: left;">
-
--0.11 (-0.13, -0.1)
-</td>
-
-<td style="width: 600px; font-size: 0.69em; text-align: left;">
-
 -0.12 (-0.13, -0.1)
+</td>
+
+<td style="width: 600px; font-size: 0.69em; text-align: left;">
+
+-0.09 (-0.11, -0.08)
+</td>
+
+<td style="width: 600px; font-size: 0.69em; text-align: left;">
+
+-0.18 (-0.2, -0.17)
+</td>
+
+<td style="width: 600px; font-size: 0.69em; text-align: left;">
+
+-0.13 (-0.14, -0.12)
+</td>
+
+<td style="width: 600px; font-size: 0.69em; text-align: left;">
+
+-0.13 (-0.14, -0.12)
 </td>
 
 </tr>
@@ -4615,7 +4616,7 @@ White
 
 <td style="width: 600px; font-size: 0.69em; text-align: left;">
 
--0.17 (-0.18, -0.15)
+-0.16 (-0.18, -0.15)
 </td>
 
 <td style="width: 600px; font-size: 0.69em; text-align: left;">
@@ -4639,7 +4640,17 @@ White
 
 <td style="width: 600px; font-size: 0.69em; text-align: left;">
 
--0.19 (-0.21, -0.16)
+-0.19 (-0.22, -0.16)
+</td>
+
+<td style="width: 600px; font-size: 0.69em; text-align: left;">
+
+-0.16 (-0.17, -0.15)
+</td>
+
+<td style="width: 600px; font-size: 0.69em; text-align: left;">
+
+-0.08 (-0.09, -0.07)
 </td>
 
 <td style="width: 600px; font-size: 0.69em; text-align: left;">
@@ -4649,22 +4660,12 @@ White
 
 <td style="width: 600px; font-size: 0.69em; text-align: left;">
 
--0.07 (-0.09, -0.06)
+-0.13 (-0.14, -0.11)
 </td>
 
 <td style="width: 600px; font-size: 0.69em; text-align: left;">
 
--0.17 (-0.18, -0.15)
-</td>
-
-<td style="width: 600px; font-size: 0.69em; text-align: left;">
-
--0.11 (-0.13, -0.1)
-</td>
-
-<td style="width: 600px; font-size: 0.69em; text-align: left;">
-
--0.11 (-0.13, -0.1)
+-0.12 (-0.14, -0.11)
 </td>
 
 </tr>
@@ -4692,7 +4693,7 @@ Black
 
 <td style="width: 600px; font-size: 0.69em; text-align: left;">
 
--0.04 (-0.06, -0.01)
+-0.03 (-0.06, 0)
 </td>
 
 <td style="width: 600px; font-size: 0.69em; text-align: left;">
@@ -4702,7 +4703,7 @@ Black
 
 <td style="width: 600px; font-size: 0.69em; text-align: left;">
 
--0.08 (-0.11, -0.05)
+-0.08 (-0.1, -0.05)
 </td>
 
 <td style="width: 600px; font-size: 0.69em; text-align: left;">
@@ -4746,7 +4747,7 @@ Black
 
 <td style="width: 600px; font-size: 0.69em; text-align: left;">
 
--0.1 (-0.12, -0.08)
+-0.1 (-0.13, -0.08)
 </td>
 
 <td style="width: 600px; font-size: 0.69em; text-align: left;">
@@ -4775,22 +4776,22 @@ Black
 
 <td style="width: 600px; font-size: 0.69em; text-align: left;">
 
--0.07 (-0.09, -0.05)
+-0.07 (-0.09, -0.04)
 </td>
 
 <td style="width: 600px; font-size: 0.69em; text-align: left;">
 
--0.11 (-0.14, -0.09)
+-0.11 (-0.13, -0.08)
 </td>
 
 <td style="width: 600px; font-size: 0.69em; text-align: left;">
 
--0.11 (-0.13, -0.09)
+-0.11 (-0.13, -0.08)
 </td>
 
 <td style="width: 600px; font-size: 0.69em; text-align: left;">
 
--0.09 (-0.11, -0.07)
+-0.08 (-0.11, -0.06)
 </td>
 
 </tr>
@@ -4818,7 +4819,7 @@ Other
 
 <td style="width: 600px; font-size: 0.69em; text-align: left;">
 
--0.02 (-0.03, 0)
+-0.01 (-0.03, 0)
 </td>
 
 <td style="width: 600px; font-size: 0.69em; text-align: left;">
@@ -4828,17 +4829,17 @@ Other
 
 <td style="width: 600px; font-size: 0.69em; text-align: left;">
 
--0.05 (-0.07, -0.03)
+-0.05 (-0.07, -0.04)
 </td>
 
 <td style="width: 600px; font-size: 0.69em; text-align: left;">
 
--0.08 (-0.1, -0.07)
+-0.09 (-0.11, -0.08)
 </td>
 
 <td style="width: 600px; font-size: 0.69em; text-align: left;">
 
--0.08 (-0.1, -0.07)
+-0.1 (-0.11, -0.08)
 </td>
 
 </tr>
@@ -4857,7 +4858,7 @@ Other
 
 <td style="width: 600px; font-size: 0.69em; text-align: left;">
 
--0.03 (-0.05, -0.02)
+-0.03 (-0.05, -0.01)
 </td>
 
 <td style="width: 600px; font-size: 0.69em; text-align: left;">
@@ -4867,7 +4868,7 @@ Other
 
 <td style="width: 600px; font-size: 0.69em; text-align: left;">
 
--0.09 (-0.1, -0.07)
+-0.08 (-0.1, -0.07)
 </td>
 
 <td style="width: 600px; font-size: 0.69em; text-align: left;">
@@ -4891,7 +4892,7 @@ Other
 
 <td style="width: 600px; font-size: 0.69em; text-align: left;">
 
--0.11 (-0.15, -0.08)
+-0.12 (-0.15, -0.08)
 </td>
 
 <td style="width: 600px; font-size: 0.69em; text-align: left;">
@@ -4911,12 +4912,12 @@ Other
 
 <td style="width: 600px; font-size: 0.69em; text-align: left;">
 
--0.08 (-0.1, -0.07)
+-0.1 (-0.11, -0.08)
 </td>
 
 <td style="width: 600px; font-size: 0.69em; text-align: left;">
 
--0.08 (-0.1, -0.06)
+-0.09 (-0.11, -0.07)
 </td>
 
 </tr>
@@ -4953,27 +4954,27 @@ Age 20-40
 
 <td style="width: 600px; font-size: 0.69em; text-align: left;">
 
--0.08 (-0.09, -0.06)
+-0.07 (-0.08, -0.06)
 </td>
 
 <td style="width: 600px; font-size: 0.69em; text-align: left;">
 
--0.02 (-0.04, -0.01)
+-0.02 (-0.03, -0.01)
 </td>
 
 <td style="width: 600px; font-size: 0.69em; text-align: left;">
 
--0.06 (-0.08, -0.04)
+-0.06 (-0.08, -0.05)
 </td>
 
 <td style="width: 600px; font-size: 0.69em; text-align: left;">
 
--0.06 (-0.07, -0.04)
+-0.07 (-0.08, -0.05)
 </td>
 
 <td style="width: 600px; font-size: 0.69em; text-align: left;">
 
--0.07 (-0.09, -0.06)
+-0.08 (-0.1, -0.07)
 </td>
 
 </tr>
@@ -5002,7 +5003,7 @@ Age 20-40
 
 <td style="width: 600px; font-size: 0.69em; text-align: left;">
 
--0.05 (-0.07, -0.03)
+-0.05 (-0.06, -0.03)
 </td>
 
 <td style="width: 600px; font-size: 0.69em; text-align: left;">
@@ -5012,7 +5013,7 @@ Age 20-40
 
 <td style="width: 600px; font-size: 0.69em; text-align: left;">
 
--0.05 (-0.06, -0.03)
+-0.05 (-0.07, -0.03)
 </td>
 
 </tr>
@@ -5041,17 +5042,17 @@ Age 20-40
 
 <td style="width: 600px; font-size: 0.69em; text-align: left;">
 
--0.04 (-0.05, -0.02)
+-0.05 (-0.06, -0.03)
 </td>
 
 <td style="width: 600px; font-size: 0.69em; text-align: left;">
 
--0.04 (-0.05, -0.03)
+-0.05 (-0.06, -0.04)
 </td>
 
 <td style="width: 600px; font-size: 0.69em; text-align: left;">
 
--0.05 (-0.07, -0.04)
+-0.07 (-0.08, -0.05)
 </td>
 
 </tr>
@@ -5079,7 +5080,7 @@ Age 40-60
 
 <td style="width: 600px; font-size: 0.69em; text-align: left;">
 
--0.09 (-0.1, -0.07)
+-0.08 (-0.09, -0.06)
 </td>
 
 <td style="width: 600px; font-size: 0.69em; text-align: left;">
@@ -5089,17 +5090,17 @@ Age 40-60
 
 <td style="width: 600px; font-size: 0.69em; text-align: left;">
 
--0.09 (-0.11, -0.07)
+-0.09 (-0.11, -0.08)
 </td>
 
 <td style="width: 600px; font-size: 0.69em; text-align: left;">
 
--0.12 (-0.14, -0.11)
+-0.13 (-0.15, -0.11)
 </td>
 
 <td style="width: 600px; font-size: 0.69em; text-align: left;">
 
--0.13 (-0.14, -0.11)
+-0.14 (-0.15, -0.12)
 </td>
 
 </tr>
@@ -5128,12 +5129,12 @@ Age 40-60
 
 <td style="width: 600px; font-size: 0.69em; text-align: left;">
 
--0.16 (-0.18, -0.14)
+-0.15 (-0.17, -0.13)
 </td>
 
 <td style="width: 600px; font-size: 0.69em; text-align: left;">
 
--0.14 (-0.16, -0.13)
+-0.15 (-0.16, -0.13)
 </td>
 
 <td style="width: 600px; font-size: 0.69em; text-align: left;">
@@ -5157,7 +5158,7 @@ Age 40-60
 
 <td style="width: 600px; font-size: 0.69em; text-align: left;">
 
--0.17 (-0.18, -0.15)
+-0.17 (-0.19, -0.15)
 </td>
 
 <td style="width: 600px; font-size: 0.69em; text-align: left;">
@@ -5172,12 +5173,12 @@ Age 40-60
 
 <td style="width: 600px; font-size: 0.69em; text-align: left;">
 
--0.14 (-0.16, -0.12)
+-0.15 (-0.16, -0.13)
 </td>
 
 <td style="width: 600px; font-size: 0.69em; text-align: left;">
 
--0.14 (-0.16, -0.13)
+-0.15 (-0.17, -0.14)
 </td>
 
 </tr>
@@ -5205,27 +5206,27 @@ Age 60-80
 
 <td style="width: 600px; font-size: 0.69em; text-align: left;">
 
--0.07 (-0.09, -0.05)
+-0.05 (-0.07, -0.03)
 </td>
 
 <td style="width: 600px; font-size: 0.69em; text-align: left;">
 
--0.09 (-0.11, -0.07)
+-0.1 (-0.12, -0.08)
 </td>
 
 <td style="width: 600px; font-size: 0.69em; text-align: left;">
 
--0.09 (-0.11, -0.07)
+-0.11 (-0.13, -0.09)
 </td>
 
 <td style="width: 600px; font-size: 0.69em; text-align: left;">
 
--0.14 (-0.16, -0.12)
+-0.16 (-0.18, -0.15)
 </td>
 
 <td style="width: 600px; font-size: 0.69em; text-align: left;">
 
--0.12 (-0.14, -0.1)
+-0.14 (-0.16, -0.13)
 </td>
 
 </tr>
@@ -5244,7 +5245,7 @@ Age 60-80
 
 <td style="width: 600px; font-size: 0.69em; text-align: left;">
 
--0.1 (-0.12, -0.08)
+-0.1 (-0.12, -0.07)
 </td>
 
 <td style="width: 600px; font-size: 0.69em; text-align: left;">
@@ -5259,7 +5260,7 @@ Age 60-80
 
 <td style="width: 600px; font-size: 0.69em; text-align: left;">
 
--0.16 (-0.18, -0.14)
+-0.16 (-0.19, -0.14)
 </td>
 
 <td style="width: 600px; font-size: 0.69em; text-align: left;">
@@ -5283,27 +5284,27 @@ Age 60-80
 
 <td style="width: 600px; font-size: 0.69em; border-bottom: 2px solid grey; text-align: left;">
 
--0.14 (-0.16, -0.12)
+-0.12 (-0.14, -0.1)
 </td>
 
 <td style="width: 600px; font-size: 0.69em; border-bottom: 2px solid grey; text-align: left;">
 
--0.1 (-0.12, -0.08)
+-0.11 (-0.13, -0.09)
 </td>
 
 <td style="width: 600px; font-size: 0.69em; border-bottom: 2px solid grey; text-align: left;">
 
--0.14 (-0.16, -0.11)
+-0.14 (-0.16, -0.13)
 </td>
 
 <td style="width: 600px; font-size: 0.69em; border-bottom: 2px solid grey; text-align: left;">
 
--0.18 (-0.2, -0.16)
+-0.2 (-0.22, -0.18)
 </td>
 
 <td style="width: 600px; font-size: 0.69em; border-bottom: 2px solid grey; text-align: left;">
 
--0.16 (-0.18, -0.14)
+-0.17 (-0.19, -0.16)
 </td>
 
 </tr>
@@ -5401,32 +5402,32 @@ Full Sample
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-8234
+8233
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-37526
+42794
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-48779
+54203
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-35910
+41012
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-35910
+41012
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-35910
+41012
 </td>
 
 </tr>
@@ -5440,32 +5441,32 @@ Full Sample
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-7553
+7552
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-34245
+34249
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-44598
+44601
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-32818
+32814
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-32818
+32814
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-32818
+32814
 </td>
 
 </tr>
@@ -5479,32 +5480,32 @@ Full Sample
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-7553
+7552
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-34245
+38843
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-44598
+49330
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-32818
+37277
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-32818
+37277
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-32818
+37277
 </td>
 
 </tr>
@@ -5536,32 +5537,32 @@ Men
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-4116
+4115
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-18072
+20446
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-23536
+25986
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-17384
+19703
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-17384
+19703
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-17384
+19703
 </td>
 
 </tr>
@@ -5575,32 +5576,32 @@ Men
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-3785
+3784
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-16563
+16567
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-21573
+21576
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-15948
+15949
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-15948
+15949
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-15948
+15949
 </td>
 
 </tr>
@@ -5614,32 +5615,32 @@ Men
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-3785
+3784
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-16563
+18628
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-21573
+23700
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-15948
+17966
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-15948
+17966
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-15948
+17966
 </td>
 
 </tr>
@@ -5667,27 +5668,27 @@ Women
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-19454
+22348
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-25243
+28217
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-18526
+21309
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-18526
+21309
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-18526
+21309
 </td>
 
 </tr>
@@ -5716,17 +5717,17 @@ Women
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-16870
+16865
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-16870
+16865
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-16870
+16865
 </td>
 
 </tr>
@@ -5745,27 +5746,27 @@ Women
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-17682
+20215
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-23025
+25630
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-16870
+19311
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-16870
+19311
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-16870
+19311
 </td>
 
 </tr>
@@ -5797,32 +5798,32 @@ White
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-3937
+3936
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-17297
+20467
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-21793
+25040
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-16682
+19765
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-16682
+19765
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-16682
+19765
 </td>
 
 </tr>
@@ -5836,32 +5837,32 @@ White
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-3728
+3727
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-16194
+16196
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-20452
+20453
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-15642
+15641
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-15642
+15641
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-15642
+15641
 </td>
 
 </tr>
@@ -5875,32 +5876,32 @@ White
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-3728
+3727
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-16194
+19017
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-20452
+23346
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-15642
+18392
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-15642
+18392
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-15642
+18392
 </td>
 
 </tr>
@@ -5928,27 +5929,27 @@ Black
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-7218
+7817
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-9807
+10432
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-6820
+7385
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-6820
+7385
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-6820
+7385
 </td>
 
 </tr>
@@ -5967,7 +5968,7 @@ Black
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-6525
+6526
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
@@ -5977,17 +5978,17 @@ Black
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-6167
+6164
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-6167
+6164
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-6167
+6164
 </td>
 
 </tr>
@@ -6006,27 +6007,27 @@ Black
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-6525
+7025
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-8886
+9405
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-6167
+6639
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-6167
+6639
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-6167
+6639
 </td>
 
 </tr>
@@ -6054,27 +6055,27 @@ Other
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-13011
+14510
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-17179
+18731
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-12408
+13862
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-12408
+13862
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-12408
+13862
 </td>
 
 </tr>
@@ -6093,12 +6094,12 @@ Other
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-11526
+11527
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-15260
+15262
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
@@ -6132,27 +6133,27 @@ Other
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-11526
+12801
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-15260
+16579
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-11009
+12246
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-11009
+12246
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-11009
+12246
 </td>
 
 </tr>
@@ -6189,27 +6190,27 @@ Age 20-40
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-12944
+14282
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-16712
+18077
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-12350
+13635
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-12350
+13635
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-12350
+13635
 </td>
 
 </tr>
@@ -6228,7 +6229,7 @@ Age 20-40
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-11947
+11951
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
@@ -6238,17 +6239,17 @@ Age 20-40
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-11426
+11428
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-11426
+11428
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-11426
+11428
 </td>
 
 </tr>
@@ -6267,27 +6268,27 @@ Age 20-40
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-11947
+13109
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-15458
+16644
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-11426
+12543
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-11426
+12543
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-11426
+12543
 </td>
 
 </tr>
@@ -6315,27 +6316,27 @@ Age 40-60
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-11798
+13309
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-15580
+17154
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-11323
+12797
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-11323
+12797
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-11323
+12797
 </td>
 
 </tr>
@@ -6354,27 +6355,27 @@ Age 40-60
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-10827
+10823
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-14298
+14299
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-10402
+10398
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-10402
+10398
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-10402
+10398
 </td>
 
 </tr>
@@ -6393,27 +6394,27 @@ Age 40-60
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-10827
+12162
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-14298
+15685
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-10402
+11710
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-10402
+11710
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-10402
+11710
 </td>
 
 </tr>
@@ -6436,32 +6437,32 @@ Age 60-80
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-2259
+2258
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-11641
+14058
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-15302
+17786
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-11193
+13537
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-11193
+13537
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-11193
+13537
 </td>
 
 </tr>
@@ -6475,32 +6476,32 @@ Age 60-80
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-2048
+2047
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-10447
+10449
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-13778
+13779
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-10049
+10047
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-10049
+10047
 </td>
 
 <td style="width: 600px; font-size: 0.8em; text-align: left;">
 
-10049
+10047
 </td>
 
 </tr>
@@ -6514,32 +6515,32 @@ Age 60-80
 
 <td style="width: 600px; font-size: 0.8em; border-bottom: 2px solid grey; text-align: left;">
 
-2048
+2047
 </td>
 
 <td style="width: 600px; font-size: 0.8em; border-bottom: 2px solid grey; text-align: left;">
 
-10447
+12546
 </td>
 
 <td style="width: 600px; font-size: 0.8em; border-bottom: 2px solid grey; text-align: left;">
 
-13778
+15936
 </td>
 
 <td style="width: 600px; font-size: 0.8em; border-bottom: 2px solid grey; text-align: left;">
 
-10049
+12083
 </td>
 
 <td style="width: 600px; font-size: 0.8em; border-bottom: 2px solid grey; text-align: left;">
 
-10049
+12083
 </td>
 
 <td style="width: 600px; font-size: 0.8em; border-bottom: 2px solid grey; text-align: left;">
 
-10049
+12083
 </td>
 
 </tr>
@@ -6636,11 +6637,11 @@ newdata = left_join(CALERIE, hd_data[, c("sampleID", "hd", "hd_log")], by = "sam
 ``` r
 summary(newdata %>% filter(fu==0) %>% select(kdm, phenoage, hd, hd_log)) 
 #>       kdm            phenoage           hd             hd_log     
-#>  Min.   : 9.531   Min.   :11.97   Min.   :0.4985   Min.   :1.544  
-#>  1st Qu.:22.884   1st Qu.:27.41   1st Qu.:1.2383   1st Qu.:3.428  
-#>  Median :28.219   Median :32.99   Median :1.5068   Median :3.862  
-#>  Mean   :29.945   Mean   :32.64   Mean   :1.8153   Mean   :4.040  
-#>  3rd Qu.:35.768   3rd Qu.:38.14   3rd Qu.:2.0561   3rd Qu.:4.555  
-#>  Max.   :59.143   Max.   :50.58   Max.   :7.9876   Max.   :7.797  
-#>  NA's   :1        NA's   :13      NA's   :13       NA's   :13
+#>  Min.   : 9.531   Min.   :12.77   Min.   :0.5082   Min.   :1.552  
+#>  1st Qu.:22.884   1st Qu.:28.02   1st Qu.:1.2929   1st Qu.:3.498  
+#>  Median :28.219   Median :33.66   Median :1.5637   Median :3.952  
+#>  Mean   :29.945   Mean   :33.30   Mean   :1.8743   Mean   :4.129  
+#>  3rd Qu.:35.768   3rd Qu.:38.71   3rd Qu.:2.1281   3rd Qu.:4.636  
+#>  Max.   :59.143   Max.   :51.71   Max.   :8.1349   Max.   :7.967  
+#>  NAs    :1        NAs    :13      NAs    :13       NAs    :13
 ```

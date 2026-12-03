@@ -25,6 +25,14 @@ Plot correlations among biological aging measures.
 The figure plots associations among the different biological aging measures. Cells below the diagonal show scatter plots of the measures listed above the cell (x-axis) and to the right (y-axis). Cells above the diagonal show the Pearson correlations for the measures listed below the cell and to the left. For this analysis, KDM Biological Age and Levine Phenotypic Age measures are differenced from chronological age (i.e. plotted values = BA-CA).
 }
 \examples{
+\donttest{
+bm = c("albumin","alp","lncrp","totchol","lncreat","hba1c","sbp","bun","uap","lymph","mcv","wbc")
+hd = hd_nhanes(biomarkers = bm)
+kdm = kdm_nhanes(biomarkers = bm)
+phenoage = phenoage_nhanes(biomarkers = c("albumin_gL","alp","lncrp","totchol","lncreat_umol",
+                                          "hba1c","sbp","bun","uap","lymph","mcv","wbc"))
+data = merge(merge(hd$data, kdm$data), phenoage$data)
+
 #Create corplot of BAA with chronologicl age
 agevar = c("kdm_advance0",
            "phenoage_advance0",
@@ -33,22 +41,23 @@ agevar = c("kdm_advance0",
            "hd",
            "hd_log")
 
-label = c("KDM\nBiological Age",
-          "Levine\nPhenotypic Age",
-          "Modified-KDM\nBiological Age",
-          "Modified-Levine\nPhenotypic Age",
-          "Homeostatic\nDysregulation",
-          "Log\nHomeostatic\nDysregulation")
+label = c("kdm_advance0" = "KDM\nBiological Age",
+          "phenoage_advance0" = "Levine\nPhenotypic Age",
+          "kdm_advance" = "Modified-KDM\nBiological Age",
+          "phenoage_advance" = "Modified-Levine\nPhenotypic Age",
+          "hd" = "Homeostatic\nDysregulation",
+          "hd_log" = "Log\nHomeostatic\nDysregulation")
 
 axis_type = c("kdm_advance0"="float",
               "phenoage_advance0"="float",
               "kdm_advance"="float",
-              "phenoage_advance"="flot",
-              "hd"="flot",
+              "phenoage_advance"="float",
+              "hd"="float",
               "hd_log"="float")
 
-f2 = plot_baa(data, agevar, labels, axis_type)
+f2 = plot_baa(data, agevar, label, axis_type)
 
 f2
+}
 
 }

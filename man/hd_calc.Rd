@@ -23,6 +23,7 @@ Project HD algorithm onto new data.
 For HD algorithm., the constructed variable is based on a malhanobis distance statistic, which is theoretically the distance between observations and a hypothetically healthy, young cohort. You need to train separately for men and women who are between the ages of 20 and 30 and not pregnant, and have observe biomarker data within clinically accpetable distributions.
 }
 \examples{
+\donttest{
 #HD using NHANES
 hd = hd_calc(NHANES4, NHANES3,
              biomarkers=c("albumin_gL","lymph","mcv","glucose_mmol",
@@ -31,5 +32,6 @@ hd = hd_calc(NHANES4, NHANES3,
 #Extract HD dataset
 data = hd$data
 
+}
 
 }

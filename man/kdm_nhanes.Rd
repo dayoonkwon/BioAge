@@ -19,11 +19,13 @@ Train KDM algorithm in NHANES III and project into NHANES IV.
 Training KDM Biological Age algorithm using the NHANES III and projecting into NHANES IV dataset.
 }
 \examples{
+\donttest{
 #KDM using NHANES
 kdm = kdm_nhanes(biomarkers=c("fev","sbp","totchol","hba1c","albumin","creat","lncrp","alp","bun"))
 
 #Extract KDM dataset
 data = kdm$data
 
+}
 
 }

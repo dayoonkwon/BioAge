@@ -23,6 +23,14 @@ BioAge coefficients in the table are hazard ratios estimated from Cox proportion
 Chronological age, gender, and race/ethnicity variables need to be named "age", "gender", and "race".
 }
 \examples{
+\donttest{
+bm = c("albumin","alp","lncrp","totchol","lncreat","hba1c","sbp","bun","uap","lymph","mcv","wbc")
+hd = hd_nhanes(biomarkers = bm)
+kdm = kdm_nhanes(biomarkers = bm)
+phenoage = phenoage_nhanes(biomarkers = c("albumin_gL","alp","lncrp","totchol","lncreat_umol",
+                                          "hba1c","sbp","bun","uap","lymph","mcv","wbc"))
+data = merge(merge(hd$data, kdm$data), phenoage$data)
+
 table1 = table_surv(data,
                     agevar = c("kdm_advance0","phenoage_advance0",
                                "kdm_advance","phenoage_advance",
@@ -35,5 +43,6 @@ table1 = table_surv(data,
                     "Log\nHomeostatic\nDysregulation"))
 
 table1
+}
 
 }

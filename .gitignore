@@ -5,3 +5,6 @@
 README.Rmd
 .DS_Store
 data/.Rapp.history
+README.html
+
+data-raw/cdc_inputs/

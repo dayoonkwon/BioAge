@@ -19,6 +19,7 @@ Train Phenotypic Age algorithm in NHANES III and project into NHANES IV.
 Training Phenotypic Age algorithm using the NHANES III and projecting into NHANES IV dataset.
 }
 \examples{
+\donttest{
 #Phenoage using NHANES
 phenoage = phenoage_nhanes(biomarkers=c("albumin_gL","lymph","mcv","glucose_mmol",
                            "rdw","creat_umol","lncrp","alp","wbc"))
@@ -26,5 +27,6 @@ phenoage = phenoage_nhanes(biomarkers=c("albumin_gL","lymph","mcv","glucose_mmol
 #Extract phenoage dataset
 data = phenoage$data
 
+}
 
 }

@@ -1,3 +1,32 @@
+# Internal helpers: map stratum codes to display labels by value (not by
+# position), so labels stay correct whatever the coding or sort order.
+# Unknown codes are shown as their raw value.
+label_gender = function(x) {
+  x = as.character(x)
+  key = toupper(trimws(x))
+  out = x
+  out[key %in% c("1", "M", "MALE", "MAN", "MEN")] = "Men"
+  out[key %in% c("2", "F", "FEMALE", "WOMAN", "WOMEN")] = "Women"
+  out
+}
+
+label_race = function(x) {
+  x = as.character(x)
+  out = x
+  out[trimws(x) == "1"] = "White"
+  out[trimws(x) == "2"] = "Black"
+  out[trimws(x) == "3"] = "Other"
+  out
+}
+
+label_agecat = function(x) {
+  x = as.character(x)
+  lab = c("1" = "Age 20-40", "2" = "Age 40-60", "3" = "Age 60-80")
+  out = x
+  out[x %in% names(lab)] = lab[x[x %in% names(lab)]]
+  out
+}
+
 health_res = function (dat, agevar, outcome, covar, label) {
 
   covars = paste(covar, collapse = "+")
@@ -61,6 +90,14 @@ health_n = function (dat, agevar, outcome, covar, label) {
 #' @return The result is a list with two elements (table and  n). The regression table can be drawn by typing 'table'. The sample size table can be drawn by typing 'n'.
 #' @note Chronological age, gender, and race/ethnicity variables need to be named "age", "gender", and "race".
 #' @examples
+#' \donttest{
+#' bm = c("albumin","alp","lncrp","totchol","lncreat","hba1c","sbp","bun","uap","lymph","mcv","wbc")
+#' hd = hd_nhanes(biomarkers = bm)
+#' kdm = kdm_nhanes(biomarkers = bm)
+#' phenoage = phenoage_nhanes(biomarkers = c("albumin_gL","alp","lncrp","totchol","lncreat_umol",
+#'                                           "hba1c","sbp","bun","uap","lymph","mcv","wbc"))
+#' data = merge(merge(hd$data, kdm$data), phenoage$data)
+#'
 #' table2 = table_health(data,
 #'                       agevar = c("kdm_advance0","phenoage_advance0",
 #'                                "kdm_advance","phenoage_advance",
@@ -75,6 +112,7 @@ health_n = function (dat, agevar, outcome, covar, label) {
 #'
 #' table2$table
 #' table2$n
+#' }
 #'
 #' @export
 #' @import dplyr
@@ -127,17 +165,25 @@ table_health = function (data, agevar, outcome, label) {
   table = rbind(table1, table2, table3, table4)
   n = rbind(n1, n2, n3, n4)
 
+  #row-group labels and counts, computed from the strata actually present
+  k = length(outcome)
+  rgroup = c("Full Sample", label_gender(names(dat_gender)),
+             label_race(names(dat_race)), label_agecat(names(dat_age)))
+  n.rgroup = rep(k, length(rgroup))
+  n.tspanner = k * c(1, length(dat_gender), length(dat_race), length(dat_age))
+  align = strrep("l", ncol(table) - 1)
+
   #make final table
   table = htmlTable::htmlTable(table[,-1],
                        rnames = table$y,
-                       align = "llllll",
-                       rgroup = c("Full Sample", "Men", "Women", "White", "Black", "Other", "Age 20-40", "Age 40-60", "Age 60-80"),
-                       n.rgroup = rep(length(outcome),9),
+                       align = align,
+                       rgroup = rgroup,
+                       n.rgroup = n.rgroup,
                        tspanner = c("b (95% CI)",
                                     "Stratified by Gender",
                                     "Stratified by Race",
                                     "Stratified by Age"),
-                       n.tspanner = c(4,8,12,12),
+                       n.tspanner = n.tspanner,
                        css.rgroup = "font-weight: 900; text-align: left; font-size: 0.77em;",
                        css.tspanner = "font-weight: 900; text-align: center; font-size: 0.77em;",
                        css.cell = rbind(rep("width: 600px; font-size: 0.77em;", times=ncol(table)),
@@ -151,20 +197,20 @@ table_health = function (data, agevar, outcome, label) {
                        These differenced values were then standardized to have M=0, SD=1 separately for men and women within the analysis sample so that effect-sizes are denominated in terms of a sex-specific 1 SD unit increase in biological age advancement.
                        Models included covariates for chronological age and sex.
                        The original KDM Biological Age algorithm (left-most column) was projected onto data from NHANES 2007-2010 only because other NHANES IV waves did not include spirometry measurements.
-                       The original Levine Phenotypic Age algorithm (second column from left) was projected onto data from NHANES 1999-2010 and 2015-2018 only because the intervening waves did not include CRP measurements.
+                       The original Levine Phenotypic Age algorithm (second column from left) was projected onto data from NHANES 1999-2010 and 2015-2023 only because the intervening waves did not include CRP measurements.
                        Walk speed was measured only in NHANES 1999-2002 and is available only for participants aged 50 and older.
                        Grip strength was measured only in NHANES 2011-2014.")
 
   n = htmlTable::htmlTable(n[,-1],
                            rnames = n$y,
-                           align = "llllll",
-                           rgroup = c("Full Sample", "Men", "Women", "White", "Black", "Other", "Age 20-40", "Age 40-60", "Age 60-80"),
-                           n.rgroup = rep(length(outcome),9),
+                           align = align,
+                           rgroup = rgroup,
+                           n.rgroup = n.rgroup,
                            tspanner = c("n",
                                         "Stratified by Gender",
                                         "Stratified by Race",
                                         "Stratified by Age"),
-                           n.tspanner = c(4,8,12,12),
+                           n.tspanner = n.tspanner,
                            css.rgroup = "font-weight: 900; text-align: left; font-size: 0.8em;",
                            css.tspanner = "font-weight: 900; text-align: center; font-size: 0.8em;",
                            css.cell = rbind(rep("width: 600px; font-size: 0.8em;", times=ncol(n)),

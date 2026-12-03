@@ -7,6 +7,14 @@
 #' @param label A character vector indicating the labels of the biological aging measures.
 #' @note Chronological age and gender variables need to be named "age" and "gender".
 #' @examples
+#' \donttest{
+#' bm = c("albumin","alp","lncrp","totchol","lncreat","hba1c","sbp","bun","uap","lymph","mcv","wbc")
+#' hd = hd_nhanes(biomarkers = bm)
+#' kdm = kdm_nhanes(biomarkers = bm)
+#' phenoage = phenoage_nhanes(biomarkers = c("albumin_gL","alp","lncrp","totchol","lncreat_umol",
+#'                                           "hba1c","sbp","bun","uap","lymph","mcv","wbc"))
+#' data = merge(merge(hd$data, kdm$data), phenoage$data)
+#'
 #' #Plot age vs bioage
 #' f1 = plot_ba(data = data, agevar = c("kdm", "phenoage", "hd"),
 #'              label = c("Modified-KDM\nBiological\nAge",
@@ -14,6 +22,7 @@
 #'                        "Homeostatic\nDysregulation"))
 #'
 #' f1
+#' }
 #'
 #' @export
 #' @import ggplot2
@@ -32,6 +41,14 @@ plot_ba = function(data, agevar, label) {
   cor_label$r = round(cor_label$r, 3)
   cor_label$r = paste0("r = ", cor_label$r)
 
+  #map gender colours and legend labels by value, not by sort order
+  gender_codes = levels(as.factor(data$gender))
+  gender_labels = label_gender(gender_codes)
+  gender_values = ifelse(gender_labels == "Men", "#7294D4",
+                         ifelse(gender_labels == "Women", "#E6A0C4", "grey50"))
+  names(gender_labels) = names(gender_values) = gender_codes
+  gender_breaks = gender_codes[order(match(gender_labels, c("Men", "Women"), nomatch = 3))]
+
   plot = data %>%
     pivot_longer(all_of(agevar), names_to = "method", values_to = "measure") %>%
     mutate(method = factor(method, levels = agevar, labels = label)) %>%
@@ -39,7 +56,7 @@ plot_ba = function(data, agevar, label) {
     geom_point(shape = 1) +
     geom_smooth(method = lm, color = "white", linetype = "dashed", size = 1) +
     facet_wrap(~ method, scales = "free") +
-    scale_color_manual(values = c("#7294D4", "#E6A0C4"), name = "Gender", labels = c("Men", "Women")) +
+    scale_color_manual(values = gender_values, name = "Gender", breaks = gender_breaks, labels = gender_labels) +
     guides(colour = guide_legend(override.aes = list(alpha = 1, size = 3))) +
     scale_x_continuous(name ="Chronological Age") +
     scale_y_continuous(name ="Biological Age Measures") +

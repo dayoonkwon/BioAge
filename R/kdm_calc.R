@@ -30,6 +30,7 @@ get_effs = function(mod){
 #' @param s_ba2 A particular fit parameter. Advanced users can modify this parameter to control the variance of KDM Biological Age. If left NULL, defaults are used.
 #' @return An object of class "kdm". This object is a list with two elements (data and fit). The dataset can be drawn by typing 'data'. The model can be drawn by typing 'fit'.
 #' @examples
+#' \donttest{
 #' #Train using the NHANES III
 #' train = kdm_calc(NHANES3,
 #'                  biomarkers = c("fev","sbp","totchol","hba1c","albumin",
@@ -45,6 +46,7 @@ get_effs = function(mod){
 #' #Extract KDM dataset
 #' data = kdm$data
 #'
+#' }
 #'
 #' @export
 #' @import dplyr

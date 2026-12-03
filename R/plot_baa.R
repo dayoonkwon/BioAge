@@ -36,7 +36,7 @@ make_plot = function(axis_type, comp_df, dat, label,
     par(fg = 'white', col.axis = 'white')
   }
 
-  layout(layout_mat, height = layout_height, widths = layout_widths)
+  layout(layout_mat, heights = layout_height, widths = layout_widths)
 
   for (plt_ind in ind_mat) {
 
@@ -222,6 +222,14 @@ plot_label = function (lab) {
 #' @param axis_type A character vector indicating the axis type (int or float).
 #'                  Use variable name to define the axis type.
 #' @examples
+#' \donttest{
+#' bm = c("albumin","alp","lncrp","totchol","lncreat","hba1c","sbp","bun","uap","lymph","mcv","wbc")
+#' hd = hd_nhanes(biomarkers = bm)
+#' kdm = kdm_nhanes(biomarkers = bm)
+#' phenoage = phenoage_nhanes(biomarkers = c("albumin_gL","alp","lncrp","totchol","lncreat_umol",
+#'                                           "hba1c","sbp","bun","uap","lymph","mcv","wbc"))
+#' data = merge(merge(hd$data, kdm$data), phenoage$data)
+#'
 #' #Create corplot of BAA with chronologicl age
 #' agevar = c("kdm_advance0",
 #'            "phenoage_advance0",
@@ -230,26 +238,29 @@ plot_label = function (lab) {
 #'            "hd",
 #'            "hd_log")
 #'
-#' label = c("KDM\nBiological Age",
-#'           "Levine\nPhenotypic Age",
-#'           "Modified-KDM\nBiological Age",
-#'           "Modified-Levine\nPhenotypic Age",
-#'           "Homeostatic\nDysregulation",
-#'           "Log\nHomeostatic\nDysregulation")
+#' label = c("kdm_advance0" = "KDM\nBiological Age",
+#'           "phenoage_advance0" = "Levine\nPhenotypic Age",
+#'           "kdm_advance" = "Modified-KDM\nBiological Age",
+#'           "phenoage_advance" = "Modified-Levine\nPhenotypic Age",
+#'           "hd" = "Homeostatic\nDysregulation",
+#'           "hd_log" = "Log\nHomeostatic\nDysregulation")
 #'
 #' axis_type = c("kdm_advance0"="float",
 #'               "phenoage_advance0"="float",
 #'               "kdm_advance"="float",
-#'               "phenoage_advance"="flot",
-#'               "hd"="flot",
+#'               "phenoage_advance"="float",
+#'               "hd"="float",
 #'               "hd_log"="float")
 #'
-#' f2 = plot_baa(data, agevar, labels, axis_type)
+#' f2 = plot_baa(data, agevar, label, axis_type)
 #'
 #' f2
+#' }
 #'
 #' @export
 #' @import ggplot2
+#' @importFrom grDevices colorRampPalette
+#' @importFrom stats quantile
 
 plot_baa = function(data, agevar, label, axis_type) {
 

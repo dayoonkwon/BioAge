@@ -7,6 +7,7 @@
 #' @param biomarkers A character vector indicating the names of the biomarkers included in the HD algorithm.
 #' @return An object of class "hd". This object is a list with two elements (data and fit). The dataset can be drawn by typing 'data'. The model can be drawn by typing 'fit'.
 #' @examples
+#' \donttest{
 #' #HD using NHANES
 #' hd = hd_calc(NHANES4, NHANES3,
 #'              biomarkers=c("albumin_gL","lymph","mcv","glucose_mmol",
@@ -15,6 +16,7 @@
 #' #Extract HD dataset
 #' data = hd$data
 #'
+#' }
 #'
 #' @export
 #' @import dplyr

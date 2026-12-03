@@ -25,6 +25,7 @@ Project KDM algorithm onto new data.
 Projecting KDM algorithm onto new data.
 }
 \examples{
+\donttest{
 #Train using the NHANES III
 train = kdm_calc(NHANES3,
                  biomarkers = c("fev","sbp","totchol","hba1c","albumin",
@@ -40,5 +41,6 @@ kdm = kdm_calc(NHANES4,
 #Extract KDM dataset
 data = kdm$data
 
+}
 
 }

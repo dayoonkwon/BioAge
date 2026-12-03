@@ -1,0 +1,90 @@
+variable,section,description,unit,type,values,nhanes3,nhanes4_cycles,source_nhanes4,source_nhanes3
+sampleID,demographic,NHANES ID,,character,year_seqn (seqn repeats between NHANES III and IV),yes,1999-2023,derived: year_SEQN,derived
+year,demographic,NHANES conducted year,,character,"1991 (NHANES III); 1999, 2001, ..., 2017, 2021",yes,1999-2023,derived,derived
+wave,demographic,Recoded year,,numeric,0: 1988-1994; 1: 1999-2000; 2: 2001-2002; ... ; 10: 2017-2018; 11: 2021-2023,yes,1999-2023,derived,derived
+gender,demographic,Gender of the sample person,,numeric,1: male; 2: female,yes,1999-2023,RIAGENDR,HSSEX
+age,demographic,Age at screening,,numeric,20-90,yes,1999-2023,RIDAGEYR,HSAGEIR
+annual_income,demographic,Annual family income,,numeric,"1: $0 to $4,999; 2: $5,000 to $9,999; 3: $10,000 to $14,999; 4: $15,000 to $19,999; 5: $20,000 to $24,999; 6: $25,000 to $34,999; 7: $35,000 to $44,999; 8: $45,000 to $54,999; 9: $55,000 to $64,999; 10: $65,000 to $74,999; 11: $75,000 and over",no,1999-2018,INDFMINC (1999-2006) / INDFMIN2 (2007-2018); not released for 2021-2023,
+income_recode,demographic,Recoded Annual family income,,numeric,"1: $0 to $4,999; 2: $5,000 to $9,999; 3: $10,000 to $14,999; 4: $15,000 to $19,999; 5: $20,000 to $24,999; 6: $25,000 to $34,999; 7: $35,000 to $44,999; 8: $45,000 and over",yes,1999-2018,derived from annual_income (not available 2021-2023),HFF19R (recoded)
+education,demographic,The highest degree received,,numeric,1: less than 9th grade; 2: 9-11th grade; 3: high school graduate/GED; 4: some college; 5: college graduate or higher,yes,1999-2023,DMDEDUC2,HFA8R (recoded)
+edu,demographic,Recoded education,,numeric,1: less than high school; 2: high school graduate; 3: some college; 4: bachelor’s degree or higher,yes,1999-2023,derived from education,derived
+ethnicity,demographic,Reported ethnicity and race information,,numeric,1: non-Hispanic white; 2: non-Hispanic black; 3: Mexican American (NHANES IV: Mexican American or other Hispanic); 4: other,yes,1999-2023,RIDRETH1 (recoded),DMARETHN
+race,demographic,Recoded ethnicity,,numeric,1: white; 2: black; 3: Hispanic and other,yes,1999-2023,derived from ethnicity,derived
+poverty_ratio,demographic,Poverty income ratio (PIR) - a ratio of family income to poverty threshold,,numeric,,yes,1999-2023,INDFMPIR,DMPPIR
+pregnant,demographic,Currently pregnant,,numeric,0: not pregnant; 1: pregnant,yes,1999-2023,RIDEXPRG (recoded),MAPF12R
+adl,demographic,Activities of daily livings,,numeric,,no,1999-2018,PFQ060A-S (1999-2002) / PFQ061A-S (2003+),
+bmi,demographic,Body mass index,kg/m2,numeric,,yes,1999-2023,BMXBMI,BMPBMI
+height,demographic,Standing height,cm,numeric,,yes,1999-2023,BMXHT,BMPHT
+waist,demographic,Waist circumference,cm,numeric,,yes,1999-2023,BMXWAIST,BMPWAIST
+weight,demographic,Weight,kg,numeric,,yes,1999-2023,BMXWT,BMPWT
+btotpf,demographic,Estimated percent body fat,%,numeric,,no,1999-2004,BIDPFAT,
+ffm,demographic,Estimated fat-free mass,kg,numeric,,no,1999-2004,BIDFFM,
+fm,demographic,Estimated fat mass,kg,numeric,,no,1999-2004,BIDFAT,
+fev,demographic,Forced Expiratory Volume in the first 1.0 second,mL,numeric,,yes,2007-2012,"SPXNFEV1, SPXBFEV1",SPPFEV1
+fev_1000,demographic,FEV1 in liters (fev/1000),L,numeric,,yes,2007-2012,derived: fev/1000,derived
+grip_r,demographic,"Grip strength, right hand",kg,numeric,,no,2011-2014,"MGXH1T1-3, MGXH2T1-3, MGATHAND",
+grip_l,demographic,"Grip strength, left hand",kg,numeric,,no,2011-2014,"MGXH1T1-3, MGXH2T1-3, MGATHAND",
+grip_d,demographic,"Grip strength, dominant hand",kg,numeric,,no,2011-2014,MGD130 + grip_r/grip_l,
+grip_scaled,demographic,"Grip strength, dominant hand, scale by gender",kg,numeric,,no,2011-2014,derived: grip_d z-scored within gender,
+health,demographic,Self-rated health,,numeric,1: excellent; 2: very good; 3: good; 4: fair; 5: poor,yes,2001-2023,HSD010 (2001-2018); HUQ010 (2021-2023),HAB1
+lnwalk,demographic,Log (time to complete 20ft walk),seconds,numeric,,no,1999-2002,MSXWTIME (1999) / MSXW20TM (2001),
+vomeas,demographic,Estimated VO2 max,ml/kg/min,numeric,,no,1999-2004,CVDESVO2,
+albumin,biomarker,Albumin,g/dL,numeric,,yes,1999-2023,LBXSAL,AMP
+albumin_gL,biomarker,Albumin,g/L,numeric,,yes,1999-2023,derived: albumin*10,derived
+alp,biomarker,Alkaline phosphatase,U/L,numeric,,yes,1999-2023,LBXSAPSI (LBDSAPSI 2001),APPSI
+lnalp,biomarker,Log (alkaline phosphatase),U/L,numeric,,yes,1999-2023,derived: log(1+alp),derived
+bun,biomarker,Blood urea nitrogen,mg/dL,numeric,,yes,1999-2023,LBXSBU,BUP
+lnbun,biomarker,Log (blood urea nitrogen),mg/dL,numeric,,yes,1999-2023,derived: log(1+bun),derived
+creat,biomarker,Creatinine,mg/dL,numeric,,yes,1999-2023,LBXSCR (LBDSCR 2001); 1999 and 2005 calibrated,CEP (calibrated)
+creat_umol,biomarker,Creatinine,umol/L,numeric,,yes,1999-2023,derived: creat*88.4017,derived
+lncreat,biomarker,Log (creatinine),mg/dL,numeric,,yes,1999-2023,derived: log(1+creat),derived
+lncreat_umol,biomarker,Log (creatinine),umol/L,numeric,,yes,1999-2023,derived: log(1+creat_umol),derived
+glucose,biomarker,Serum glucose,mg/dL,numeric,,yes,1999-2023,LBXSGL,SGP
+glucose_mmol,biomarker,Serum glucose,mmol/L,numeric,,yes,1999-2023,derived: glucose*0.0555,derived
+ttbl,biomarker,Total bilirubin,mg/dL,numeric,,yes,1999-2023,LBXSTB (LBDSTB 2001),TBP
+uap,biomarker,Uric acid,mg/dL,numeric,,yes,1999-2023,LBXSUA,UAP
+lnuap,biomarker,Log (uric acid),mg/dL,numeric,,yes,1999-2023,derived: log(1+uap),derived
+bap,biomarker,Bone alkaline phosphatase,ug/L,numeric,,no,1999-2004,LBXBAP (LBDBAP 2001); 1999 calibrated,
+basopa,biomarker,Basophils percent,%,numeric,,no,1999-2023,LBXBAPCT,
+eosnpa,biomarker,Eosinophils percent,%,numeric,,no,1999-2023,LBXEOPCT,
+lymph,biomarker,Lymphocyte percent,%,numeric,,yes,1999-2023,LBXLYPCT,LMPPCNT
+mcv,biomarker,Mean cell volume,fL,numeric,,yes,1999-2023,LBXMCVSI,MVPSI
+monopa,biomarker,Monocyte percent,%,numeric,,yes,1999-2023,LBXMOPCT,MOPPCNT
+neut,biomarker,Segmented neutrophils percent,%,numeric,,no,1999-2023,LBXNEPCT,
+rbc,biomarker,Red blood cell count,million cells/uL,numeric,,yes,1999-2023,LBXRBCSI,RCPSI
+rdw,biomarker,Red cell distribution width,%,numeric,,yes,1999-2023,LBXRDW,RWP
+wbc,biomarker,White blood cell count,1000 cells/uL,numeric,,yes,1999-2023,LBXWBCSI,WCPSI
+cadmium,biomarker,Cadmium,nmol/L,numeric,,yes,1999-2023,LBDBCDSI,UDPSI
+crp,biomarker,C-reactive protein,mg/dL,numeric,,yes,1999-2010; 2015-2023,LBXCRP (1999-2010); LBXHSCRP/10 (2015-2023),CRP
+crp_cat,biomarker,Dichotomous c-reactive protein,mg/dL,numeric,0: crp < 3; 1: crp >= 3,yes,1999-2010; 2015-2023,derived: crp>=3,derived
+lncrp,biomarker,Log (c-reactive protein),mg/dL,numeric,,yes,1999-2010; 2015-2023,derived: log(1+crp),derived
+cyst,biomarker,Cystatin C,mg/L,numeric,,yes,1999-2002,SSCYPC,sscystat (sscystat.xpt)
+dbp,biomarker,Diastolic blood pressure,mm Hg,numeric,,yes,1999-2023,"BPXDI1-4 (mean, auscultatory, 1999-2018); BPXODI1-3 (mean, oscillometric, 2021-2023); 2021-2023 oscillometric values are not calibrated to the auscultatory method and are not fully comparable",PEPMNK5R
+sbp,biomarker,Systolic blood pressure,mm Hg,numeric,,yes,1999-2023,"BPXSY1-4 (mean, auscultatory, 1999-2018); BPXOSY1-3 (mean, oscillometric, 2021-2023); 2021-2023 oscillometric values are not calibrated to the auscultatory method and are not fully comparable",PEPMNK1R
+meanbp,biomarker,Mean blood pressure,mm Hg,numeric,,yes,1999-2023,derived: (sbp+2*dbp)/3,derived
+pulse,biomarker,Pulse pressure (sbp - dbp),mm Hg,numeric,,yes,1999-2023,derived: sbp-dbp (pulse pressure),derived
+ggt,biomarker,Gamma glutamyl transferase,U/L,numeric,,yes,2001-2023,LBXSGTSI (LB2SGTSI 2001),GGPSI
+glucose_fasting,biomarker,Plasma fasting glucose,mg/dL,numeric,,no,1999-2023,LBXGLU; cross-method calibrated 1999-2016; NOT calibrated 2017-2023,
+insulin,biomarker,Insulin,uU/mL,numeric,,yes,1999-2023,LBXIN; cross-method calibrated 1999-2016; NOT calibrated 2017-2023,I1P
+phpfast,biomarker,Number of hours since last ate or drank,hours,numeric,,yes,1999-2023,PHAFSTHR,PHPFAST
+hba1c,biomarker,Glycohemoglobin,%,numeric,,yes,1999-2023,LBXGH,GHP
+lnhba1c,biomarker,Log (glycohemoglobin),%,numeric,,yes,1999-2023,derived: log(hba1c),derived: log(1+hba1c)
+hdl,biomarker,HDL,mg/dL,numeric,,yes,1999-2023,LBDHDL / LBXHDD / LBDHDD,HDP
+ldl,biomarker,LDL,mg/dL,numeric,,yes,1999-2023,LBDLDL,LCP
+trig,biomarker,Triglyceride,mg/dL,numeric,,yes,1999-2023,"LBXTR (1999-2018); LBXTLG (2021-2023), bridged to the LBXTR scale with CDC's TRIGLY_L backward equation: -12.19 + 0.9785 * LBXTLG",TGP
+totchol,biomarker,Total cholesterol,mg/dL,numeric,,yes,1999-2023,LBXTC,TCP
+vitaminA,biomarker,Vitamin A,umol/L,numeric,,yes,1999-2006,LBDVIASI,VAPSI
+vitaminE,biomarker,Vitamin E,umol/L,numeric,,yes,1999-2002; 2005-2006,LBDVIESI,VEPSI
+vitaminB12,biomarker,Vitamin B12,pmol/L,numeric,,yes,1999-2006; 2011-2014,LBDB12SI,VBPSI
+vitaminC,biomarker,Vitamin C,umol/L,numeric,,yes,2003-2006,LBDVICSI,VCP (x56.82)
+eligstat,mortality,Eligibility status for mortality follow-up,,numeric,1: eligible; 2: under age 18; 3: ineligible,yes,1999-2018,2019 LMF eligstat,2019 LMF (NHANES III)
+status,mortality,Final mortality status (follow-up through 2019-12-31; not available for 2021-2023),,numeric,"0: assumed alive or censored; 1: assumed deceased (deaths from accidents, influenza/pneumonia and other causes are coded 0)",yes,1999-2018,"2019 LMF mortstat (accidents, influenza/pneumonia, other causes censored)",2019 LMF (NHANES III)
+ucod_leading,mortality,Underlying leading cause of death,,numeric,"1: diseases of heart; 2: malignant neoplasms; 3: chronic lower respiratory diseases; 4: accidents; 5: cerebrovascular diseases; 6: Alzheimer’s disease; 7: diabetes mellitus; 8: influenza and pneumonia; 9: nephritis, nephrotic syndrome and nephrosis; 10: all other causes",yes,1999-2018,2019 LMF ucod_leading,2019 LMF (NHANES III)
+diabetes,mortality,Diabetes flag from multiple cause of death,,numeric,0: no; 1: yes,yes,1999-2018,2019 LMF diabetes,2019 LMF (NHANES III)
+hyperten,mortality,Hypertension flag from multiple cause of death,,numeric,0: no; 1: yes,yes,1999-2018,2019 LMF hyperten,2019 LMF (NHANES III)
+permth_int,mortality,Number of person months of follow-up from NHANES interview date,months,numeric,,yes,1999-2018,2019 LMF permth_int,2019 LMF (NHANES III)
+time,mortality,Number of person months of follow-up from NHANES Mobile Examination Center date,,numeric,,yes,1999-2018,2019 LMF permth_exm,2019 LMF (NHANES III)
+kdm0,bioage_result,Original KDM biological age,,numeric,,yes,2007-2010,derived (data-raw/nhanes_all.R),derived
+kdm_advance0,bioage_result,Original KDM biological age advancement,,numeric,,yes,2007-2010,derived: kdm0-age,derived
+phenoage0,bioage_result,Original Levine’s phenotypic age,,numeric,,yes,1999-2010; 2015-2023,derived (data-raw/nhanes_all.R),derived
+phenoage_advance0,bioage_result,Original Levine’s phenotypic age advancement,,numeric,,yes,1999-2010; 2015-2023,derived: phenoage0-age,derived

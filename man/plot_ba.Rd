@@ -23,6 +23,14 @@ Plot association of biological aging measures with chronological age.
 Chronological age and gender variables need to be named "age" and "gender".
 }
 \examples{
+\donttest{
+bm = c("albumin","alp","lncrp","totchol","lncreat","hba1c","sbp","bun","uap","lymph","mcv","wbc")
+hd = hd_nhanes(biomarkers = bm)
+kdm = kdm_nhanes(biomarkers = bm)
+phenoage = phenoage_nhanes(biomarkers = c("albumin_gL","alp","lncrp","totchol","lncreat_umol",
+                                          "hba1c","sbp","bun","uap","lymph","mcv","wbc"))
+data = merge(merge(hd$data, kdm$data), phenoage$data)
+
 #Plot age vs bioage
 f1 = plot_ba(data = data, agevar = c("kdm", "phenoage", "hd"),
              label = c("Modified-KDM\nBiological\nAge",
@@ -30,5 +38,6 @@ f1 = plot_ba(data = data, agevar = c("kdm", "phenoage", "hd"),
                        "Homeostatic\nDysregulation"))
 
 f1
+}
 
 }

@@ -19,3 +19,36 @@ import(htmlTable)
 import(survey)
 import(survival)
 import(tidyr)
+importFrom(KernSmooth,bkde2D)
+importFrom(grDevices,
+  colorRamp,
+  colorRampPalette,
+  densCols,
+  hcl.colors,
+  rgb
+)
+importFrom(graphics,
+  abline,
+  axis,
+  box,
+  layout,
+  par,
+  rect,
+  text
+)
+importFrom(stats,
+  as.formula,
+  coef,
+  cor,
+  formula,
+  gaussian,
+  lm,
+  na.omit,
+  quantile,
+  sd,
+  var
+)
+importFrom(utils,
+  combn,
+  tail
+)

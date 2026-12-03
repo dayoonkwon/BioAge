@@ -5,6 +5,7 @@
 #' @param biomarkers A character vector indicating the names of the biomarkers included in the Phenotypic Age algorithm.
 #' @return An object of class "phenoage". This object is a list with two elements (data and fit). The dataset can be drawn by typing 'data'. The model can be drawn by typing 'fit'.
 #' @examples
+#' \donttest{
 #' #Phenoage using NHANES
 #' phenoage = phenoage_nhanes(biomarkers=c("albumin_gL","lymph","mcv","glucose_mmol",
 #'                            "rdw","creat_umol","lncrp","alp","wbc"))
@@ -12,6 +13,7 @@
 #' #Extract phenoage dataset
 #' data = phenoage$data
 #'
+#' }
 #'
 #' @export
 #' @import dplyr

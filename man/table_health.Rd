@@ -28,6 +28,14 @@ Coefficients are from linear regressions of healthspan-related characteristics o
 Chronological age, gender, and race/ethnicity variables need to be named "age", "gender", and "race".
 }
 \examples{
+\donttest{
+bm = c("albumin","alp","lncrp","totchol","lncreat","hba1c","sbp","bun","uap","lymph","mcv","wbc")
+hd = hd_nhanes(biomarkers = bm)
+kdm = kdm_nhanes(biomarkers = bm)
+phenoage = phenoage_nhanes(biomarkers = c("albumin_gL","alp","lncrp","totchol","lncreat_umol",
+                                          "hba1c","sbp","bun","uap","lymph","mcv","wbc"))
+data = merge(merge(hd$data, kdm$data), phenoage$data)
+
 table2 = table_health(data,
                       agevar = c("kdm_advance0","phenoage_advance0",
                                "kdm_advance","phenoage_advance",
@@ -42,5 +50,6 @@ table2 = table_health(data,
 
 table2$table
 table2$n
+}
 
 }

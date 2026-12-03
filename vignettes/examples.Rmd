@@ -21,7 +21,7 @@ knitr::opts_chunk$set(
 ## Overview
 
 This vignette serves as an example of training biologial aging measures using the
-NHANES III (1988 - 1994) and projecting into NHANES IV (1999 - 2018) dataset. It also provides
+NHANES III (1988 - 1994) and projecting into NHANES IV (1999 - 2018 and 2021 - 2023) dataset. It also provides
 documentation for fit parameters contained in the `BioAge` package. The
 cleaned NHANES dataset is loaded as the dataset `NHANES3` and `NHANES4`.
 The original KDM bioage and phenoage values are saved as `kdm0` and
@@ -144,7 +144,7 @@ table3$n
 ## Step 3: Project biological aging measures onto new data
 In this example, the projection dataset is the 2016 Venous Blood Study dataset from the US Health and Retirement Study (data are not included in the package but are available from the HRS). For this analysis, HRS data were previously cleaned and units of measure and variable names were harmonized to match the NHANES data included with the package. All algorithms were trained using the NHANES III data and projected into the HRS using the `hd_calc`, `kdm_calc`, and `phenoage_calc` functions of the `BioAge` package.
 
-```{r}
+```{r, eval = FALSE}
 #The HRS dataset is loaded from my local drive that has previously been downloaded and cleaned
 newdata = HRS %>%
   select(hhidpn, sex, age, raracem, albumin, alp, lymphpct, mcv, creat, lncreat, crp, lncrp, hba1c, wbc, rdw, glucose) %>%
@@ -178,7 +178,7 @@ For HD, the constructed variable is based on a malhanobis distance statistic, wh
 In this example, I train separately for men and women who are between the ages of 20 and 30 and not pregnant, and have observe biomarker data within clinically accpetable distributions.
 For clinical guidelines, I relied upon the ranges reported by the [Mayo Clinic website](http://www.mayomedicallaboratories.com/test-catalog/Clinical+and+Interpretive/8340).
 
-```{r}
+```{r, eval = FALSE}
 #projecting HD into the HRS using NHANES III (seperate training for gender)
 hd_fem = hd_calc(data = newdata %>%
                    filter(gender == 2) %>%
@@ -223,7 +223,7 @@ hd_data = rbind(hd_fem$data, hd_male$data)
 ### Projecting KDM bioage into the HRS using NHANES III
 Having estimated biological aging models using NHANES III in "Step 1", I can project KDM bioage and phenoage into the HRS data by running `kdm_calc` and `phenoage_calc` and supplying a `fit` argument.
 
-```{r}
+```{r, eval = FALSE}
 #projecting KDM bioage into the HRS using NHANES III (seperate training for gender)
 kdm_fem = kdm_calc(data = newdata %>%
                      filter (gender ==2),
@@ -241,7 +241,7 @@ kdm_data = rbind(kdm_fem$data, kdm_male$data)
 
 ### Projecting phenoage into the HRS using NHANES III
 
-```{r}
+```{r, eval = FALSE}
 phenoage_hrs = phenoage_calc(data = newdata %>%
                            mutate(albumin = albumin_gL,
                                   lncreat = lncreat_umol),
@@ -258,6 +258,6 @@ newdata = left_join(newdata, hd_data[, c("sampleID", "hd", "hd_log")], by = "sam
 
 ### Summary statistics of calculated biological aging measures for the HRS
 
-```{r}
+```{r, eval = FALSE}
 summary(newdata %>% select(phenoage0, kdm, phenoage, hd, hd_log))
 ```
