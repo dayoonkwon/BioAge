@@ -4,10 +4,12 @@
 \alias{kdm_nhanes}
 \title{kdm_nhanes}
 \usage{
-kdm_nhanes(biomarkers)
+kdm_nhanes(biomarkers, max_missing = 0)
 }
 \arguments{
 \item{biomarkers}{A character vector indicating the names of the biomarkers included in the KDM Biological Age algorithm.}
+
+\item{max_missing}{The largest number of missing biomarkers allowed for a person to be scored (default 0, complete cases only). Passed to \code{\link{kdm_calc}}.}
 }
 \value{
 An object of class "kdm". This object is a list with two elements (data and fit). The dataset can be drawn by typing 'data'. The model can be drawn by typing 'fit'.

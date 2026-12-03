@@ -27,7 +27,9 @@ get_effs = function(mod){
 #' @param data A projection dataset.
 #' @param biomarkers A character vector indicating the names of the biomarkers included in the KDM Biological Age algorithm.
 #' @param fit An S3 object for model fit. If the value is NULL, then the parameters to use for training KDM Biological Age are calculated.
-#' @param s_ba2 A particular fit parameter. Advanced users can modify this parameter to control the variance of KDM Biological Age. If left NULL, defaults are used.
+#' @param s_ba2 A particular fit parameter. Advanced users can modify this parameter to control the variance of KDM Biological Age. If left NULL, it is estimated from people with all biomarkers observed.
+#' @param max_missing The largest number of missing biomarkers allowed for a person to be scored. People with more missing biomarkers get \code{NA}. The default, 0, scores complete cases only. With a larger value, KDM for a person with missing biomarkers is computed from the biomarkers they have (both sums in the KDM equation run over the observed biomarkers only). A message reports how many rows were set to \code{NA}.
+#' @details The biomarker-on-age regressions use all available rows for each biomarker. The variance parameter \code{s_ba2} is estimated from complete cases only.
 #' @return An object of class "kdm". This object is a list with two elements (data and fit). The dataset can be drawn by typing 'data'. The model can be drawn by typing 'fit'.
 #' @examples
 #' \donttest{
@@ -53,15 +55,19 @@ get_effs = function(mod){
 #' @import survey
 
 
-kdm_calc = function (data, biomarkers, fit = NULL, s_ba2 = NULL) {
+kdm_calc = function (data, biomarkers, fit = NULL, s_ba2 = NULL, max_missing = 0) {
 
-  dat = data; rm(data)
+  dat = as.data.frame(data); rm(data)
   bm = biomarkers; rm(biomarkers)
 
-  design=survey::svydesign(id=~1,weights=~1,data=dat)
+  if (length(max_missing) != 1 || is.na(max_missing) || max_missing < 0)
+    stop("max_missing must be a single number >= 0")
 
   if (is.null(fit)) {
 
+    design=survey::svydesign(id=~1,weights=~1,data=dat)
+
+    #biomarker-on-age regressions use all available rows for each biomarker
     lm_age = lapply(bm,function(marker){
       survey::svyglm(form(marker,"age"),
              design=design,
@@ -88,28 +94,22 @@ kdm_calc = function (data, biomarkers, fit = NULL, s_ba2 = NULL) {
 
   }
 
-  n1 = dat[,bm]
+  #per-biomarker terms (x - q) * k / s^2
+  ev = agev[match(bm, agev$bm), ]
+  if (anyNA(ev$bm)) stop("biomarkers not found in fit: ", paste(bm[is.na(ev$bm)], collapse = ", "))
+  x = as.matrix(dat[, bm, drop = FALSE])
+  n1 = sweep(sweep(x, 2, ev$q), 2, ev$k/(ev$s^2), "*")
 
-  for(m in colnames(n1)){
-    row = which(agev$bm == m)
-    obs = (dat[,m] - agev[row,'q'])*(agev[row,'k']/(agev[row,'s']^2))
-    n1[,m]=(obs)
-    }
+  #sums over each person's observed biomarkers only (numerator and denominator)
+  obs_mask = !is.na(n1)
+  BA_nmiss = rowSums(!obs_mask)
+  BAe_n = rowSums(n1, na.rm = TRUE)
+  BAe_d = as.vector(obs_mask %*% ev$n2)
+  BA_e = BAe_n/BAe_d
 
-  BA_nmiss = apply(n1,1,function(x) sum(is.na(x)))
-  BA_obs = length(bm) - BA_nmiss
-  BAe_n = rowSums(n1,na.rm=TRUE)
-  BAe_d = sum(agev$n2,na.rm=TRUE)
-
-  dat = dat %>%
-    mutate(BA_eo = BAe_n/BAe_d,
-           BA_e = (BA_eo/(BA_obs))*length(bm))
-
-  dat$BA_CA = unlist(dat$BA_e - dat$age)
-  t1 = (dat$BA_CA - mean(dat$BA_CA,na.rm=TRUE))^2
-  s2=mean(t1,na.rm=TRUE)
-
-  nobs = sum(!is.na(dat$BA_CA))
+  #s2: variance of BA_E - CA among complete cases
+  complete = BA_nmiss == 0 & !is.na(dat$age)
+  s2 = stats::var(BA_e[complete] - dat$age[complete])
 
   if (is.null(s_ba2)) {
 
@@ -117,24 +117,23 @@ kdm_calc = function (data, biomarkers, fit = NULL, s_ba2 = NULL) {
 
   }
 
-  else {
+  scored = BA_nmiss <= max_missing & !is.na(dat$age)
+  nobs = sum(scored)
 
-    s_ba2 = s_ba2
-
-  }
-
-  dat$kdm = unlist((BAe_n + (dat$age/s_ba2))/(BAe_d+(1/s_ba2)))
-  dat$kdm = ifelse(BA_nmiss>2,NA,dat$kdm)
+  dat$kdm = (BAe_n + (dat$age/s_ba2))/(BAe_d + (1/s_ba2))
+  dat$kdm[!scored] = NA
   dat$kdm_advance = dat$kdm - dat$age
-  dat$BA_eo = NULL
-  dat$BA_e = NULL
-  dat$BA_CA = NULL
+
+  n_excl = sum(!scored)
+  if (n_excl > 0) {
+    message("kdm_calc: ", n_excl, " of ", nrow(dat), " rows set to NA (more than ",
+            max_missing, " of ", length(bm), " biomarkers missing, or age missing).")
+  }
 
   fit = list(lm_age = agev, s_r = s_r, s_ba2 = s_ba2, s2 = s2, nobs = nobs)
 
-  kdm = list(data = as.data.frame(dat), fit = fit)
+  kdm = list(data = dat, fit = fit)
   class(kdm) = append(class(kdm), "kdm")
   return(kdm)
 
 }
-

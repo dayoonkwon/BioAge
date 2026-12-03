@@ -4,7 +4,7 @@
 \alias{table_ses}
 \title{table_ses}
 \usage{
-table_ses(data, agevar, exposure, label)
+table_ses(data, agevar, exposure, label, format = c("html", "markdown"))
 }
 \arguments{
 \item{data}{A dataset with projected biological aging measures for analysis.}
@@ -14,6 +14,10 @@ table_ses(data, agevar, exposure, label)
 \item{exposure}{A character vector indicating the name of the socioeconomic circumstances.}
 
 \item{label}{A character vector indicating the labels of the biological aging measures.}
+
+\item{format}{Output format: "html" (default; htmlTables) or "markdown"
+(compact pipe tables with Sex / Race/ethnicity / Age section headers that
+render on GitHub and in R Markdown; use the chunk option results = "asis").}
 }
 \value{
 The result is a list with two elements (table and  n). The regression table can be drawn by typing 'table'. The sample size table can be drawn by typing 'n'.

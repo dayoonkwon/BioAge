@@ -4,7 +4,7 @@
 \alias{table_surv}
 \title{table_surv}
 \usage{
-table_surv(data, agevar, label)
+table_surv(data, agevar, label, format = c("html", "markdown"))
 }
 \arguments{
 \item{data}{A dataset with projected biological aging measures for analysis.}
@@ -12,6 +12,10 @@ table_surv(data, agevar, label)
 \item{agevar}{A character vector indicating the names of the biological aging measures.}
 
 \item{label}{A character vector indicating the labels of the biological aging measures.}
+
+\item{format}{Output format: "html" (default; an htmlTable) or "markdown"
+(a compact pipe table with Sex / Race/ethnicity / Age section headers that
+renders on GitHub and in R Markdown; use the chunk option results = "asis").}
 }
 \description{
 Associations of biological aging measures with mortality.

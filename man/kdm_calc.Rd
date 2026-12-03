@@ -4,7 +4,7 @@
 \alias{kdm_calc}
 \title{kdm_calc}
 \usage{
-kdm_calc(data, biomarkers, fit = NULL, s_ba2 = NULL)
+kdm_calc(data, biomarkers, fit = NULL, s_ba2 = NULL, max_missing = 0)
 }
 \arguments{
 \item{data}{A projection dataset.}
@@ -13,7 +13,9 @@ kdm_calc(data, biomarkers, fit = NULL, s_ba2 = NULL)
 
 \item{fit}{An S3 object for model fit. If the value is NULL, then the parameters to use for training KDM Biological Age are calculated.}
 
-\item{s_ba2}{A particular fit parameter. Advanced users can modify this parameter to control the variance of KDM Biological Age. If left NULL, defaults are used.}
+\item{s_ba2}{A particular fit parameter. Advanced users can modify this parameter to control the variance of KDM Biological Age. If left NULL, it is estimated from people with all biomarkers observed.}
+
+\item{max_missing}{The largest number of missing biomarkers allowed for a person to be scored. People with more missing biomarkers get \code{NA}. The default, 0, scores complete cases only. With a larger value, KDM for a person with missing biomarkers is computed from the biomarkers they have (both sums in the KDM equation run over the observed biomarkers only). A message reports how many rows were set to \code{NA}.}
 }
 \value{
 An object of class "kdm". This object is a list with two elements (data and fit). The dataset can be drawn by typing 'data'. The model can be drawn by typing 'fit'.
@@ -23,6 +25,8 @@ Project KDM algorithm onto new data.
 }
 \details{
 Projecting KDM algorithm onto new data.
+
+The biomarker-on-age regressions use all available rows for each biomarker. The variance parameter \code{s_ba2} is estimated from complete cases only.
 }
 \examples{
 \donttest{

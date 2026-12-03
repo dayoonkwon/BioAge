@@ -1,7 +1,7 @@
 Type: Package
 Package: BioAge
 Title: Biological Age Calculations Using Several Biomarker Algorithms
-Version: 0.2.0
+Version: 0.2.1
 Authors@R: c(
     person("Dayoon", "Kwon", email = "dayoonk@ucla.edu", role = c("aut", "cre")),
     person("Daniel", "Belsky", role = "aut"))

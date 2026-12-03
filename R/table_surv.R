@@ -25,6 +25,16 @@ surv_res = function (dat, agevar, covar) {
 
 }
 
+# Cox fits for each measure, returned as numbers (used by format = "markdown")
+surv_fit = function(dat, agevar, covar) {
+  do.call(rbind, lapply(agevar, function(v) {
+    form = formula(paste0("survival::Surv(time,status)~", v, "+", paste(covar, collapse = "+")))
+    s = summary(survival::coxph(form, data = dat))
+    data.frame(measure = v, estimate = s$conf.int[1, 1], lower = s$conf.int[1, 3],
+               upper = s$conf.int[1, 4], n = s$n)
+  }))
+}
+
 #' BioAge coefficients in the table are hazard ratios estimated from Cox proportional hazard regressions. KDM Biological Age and Levine Phenotypic Age measures were differenced from chronological age for analysis (i.e. values = BA-CA). These differenced values were then standardized to have M=0, SD=1 separately for men and women within the analysis sample so that effect-sizes are  denominated in terms of a sex-specific 1 SD unit increase in biological age advancement. Models included covariates for chronological age and sex.
 #'
 #' @title table_surv
@@ -32,6 +42,9 @@ surv_res = function (dat, agevar, covar) {
 #' @param data A dataset with projected biological aging measures for analysis.
 #' @param agevar A character vector indicating the names of the biological aging measures.
 #' @param label A character vector indicating the labels of the biological aging measures.
+#' @param format Output format: "html" (default; an htmlTable) or "markdown"
+#'   (a compact pipe table with Sex / Race/ethnicity / Age section headers that
+#'   renders on GitHub and in R Markdown; use the chunk option results = "asis").
 #' @note Chronological age, gender, and race/ethnicity variables need to be named "age", "gender", and "race".
 #' @examples
 #' \donttest{
@@ -62,7 +75,17 @@ surv_res = function (dat, agevar, covar) {
 #' @import htmlTable
 
 
-table_surv = function (data, agevar, label) {
+table_surv = function (data, agevar, label, format = c("html", "markdown")) {
+
+  format = match.arg(format)
+
+  surv_note = paste(
+    "BioAge coefficients in the table are hazard ratios estimated from Cox proportional hazard regressions.",
+    "KDM Biological Age and Levine Phenotypic Age measures were differenced from chronological age for analysis (i.e. values = BA-CA).",
+    "These differenced values were then standardized to have M=0, SD=1 separately for men and women within the analysis sample so that effect-sizes are denominated in terms of a sex-specific 1 SD unit increase in biological age advancement.",
+    "Models included covariates for chronological age and sex.",
+    "The original KDM Biological Age algorithm (left-most column) was projected onto data from NHANES 2007-2010 only because other NHANES IV waves did not include spirometry measurements.",
+    "The original Levine Phenotypic Age algorithm (second column from left) was projected onto data from NHANES 1999-2010 and 2015-2018 only because the intervening waves did not include CRP measurements and mortality follow-up (2019 linked mortality file) is not available for NHANES 2021-2023.")
 
   dat = data %>%
     group_by(gender) %>%
@@ -70,6 +93,26 @@ table_surv = function (data, agevar, label) {
     ungroup() %>%
     mutate(gender = as.factor(gender),
            age_cat = ifelse(age<=65, "yes", "no"))
+
+  if (format == "markdown") {
+    dat_gender = split(dat, dat$gender)
+    dat_race = split(dat, dat$race)
+    fits = c(list(surv_fit(dat, agevar, c("age", "gender"))),
+             lapply(dat_gender, surv_fit, agevar = agevar, covar = "age"),
+             lapply(dat_race, surv_fit, agevar = agevar, covar = c("age", "gender")),
+             list(surv_fit(dat[dat$age <= 65, ], agevar, c("age", "gender"))))
+    hr = do.call(rbind, lapply(fits, function(f) fmt_ci(f$estimate, f$lower, f$upper)))
+    nn = do.call(rbind, lapply(fits, function(f) fmt_n(f$n)))
+    grp = c("Full sample", label_gender(names(dat_gender)), label_race(names(dat_race)), "65 and younger")
+    sec = md_sections(length(dat_gender), length(dat_race), 1)
+    header = c("", md_label(label))
+    lab = rep("", length(grp))
+    lines = c(md_grouped(hr, lab, grp, sec, header), "", "**n per model**", "",
+              md_grouped(nn, lab, grp, sec, header))
+    return(as_bioage_md(lines,
+      caption = "Table 1. Hazard ratio (95% CI) for mortality per 1 SD of each biological aging measure",
+      note = surv_note))
+  }
 
   #full sample
   table1 = surv_res(dat, agevar, covar = c("age", "gender"))
@@ -117,11 +160,5 @@ table_surv = function (data, agevar, label) {
                        css.tspanner = "font-weight: 900; text-align: center; font-size: .83em;",
                        css.cell = rbind(rep("width: 300px; font-size: .83em;", times=ncol(table)),
                                         matrix("width: 300px; font-size: .83em;", ncol=ncol(table), nrow=nrow(table))),
-                       caption = "Table 1. Associations of biological aging measures with mortality.
-                       BioAge coefficients in the table are hazard ratios estimated from Cox proportional hazard regressions.
-                       KDM Biological Age and Levine Phenotypic Age measures were differenced from chronological age for analysis (i.e. values = BA-CA).
-                       These differenced values were then standardized to have M=0, SD=1 separately for men and women within the analysis sample so that effect-sizes are denominated in terms of a sex-specific 1 SD unit increase in biological age advancement.
-                       Models included covariates for chronological age and sex.
-                       The original KDM Biological Age algorithm (left-most column) was projected onto data from NHANES 2007-2010 only because other NHANES IV waves did not include spirometry measurements.
-                       The original Levine Phenotypic Age algorithm (second column from left) was projected onto data from NHANES 1999-2010 and 2015-2018 only because the intervening waves did not include CRP measurements.")
+                       caption = paste("Table 1. Associations of biological aging measures with mortality.", surv_note))
 }
