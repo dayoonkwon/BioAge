@@ -114,7 +114,11 @@ plot_baa(data,agevar,label,axis_type)
 ### Table 1. Associations of biological aging measures with mortality
 
 ```{r}
-table_surv(data, agevar, label)
+table1 = table_surv(data, agevar, label)
+#pull table
+table1$table
+#pull sample sizes
+table1$n
 ```
 
 ### Table 2. Associations of biological aging measures with healthspan-related characteristics

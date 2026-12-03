@@ -27,7 +27,22 @@ label_agecat = function(x) {
   out
 }
 
-health_res = function (dat, agevar, outcome, covar, label, style = "html") {
+# Row labels for outcomes / exposures: a named vector is matched by name, an
+# unnamed one by position; anything missing falls back to the variable name
+row_labels = function(vars, lab = NULL) {
+  out = vars
+  if (is.null(lab)) return(out)
+  if (!is.null(names(lab))) {
+    hit = vars %in% names(lab)
+    out[hit] = lab[vars[hit]]
+  } else {
+    k = min(length(lab), length(vars))
+    out[seq_len(k)] = lab[seq_len(k)]
+  }
+  unname(out)
+}
+
+health_res = function (dat, agevar, outcome, covar, label) {
 
   covars = paste(covar, collapse = "+")
 
@@ -35,12 +50,12 @@ health_res = function (dat, agevar, outcome, covar, label, style = "html") {
     select(all_of(agevar), all_of(outcome), all_of(covar))%>%
     tidyr::pivot_longer(all_of(outcome), names_to = "y", values_to = "yvalue") %>%
     tidyr::pivot_longer(all_of(agevar), names_to = "x", values_to = "xvalue") %>%
-    mutate(x = factor(x, levels = agevar, labels = label)) %>%
+    mutate(x = factor(x, levels = agevar)) %>%
     group_by(y, x) %>%
     na.omit() %>%
     do(broom::tidy(lm(paste("yvalue~xvalue+", covars), data =.))) %>%
     filter(term == "xvalue") %>%
-    mutate(estimate = if (style == "html") paste(round(estimate, 2), " (", round(estimate - 1.96 * std.error, 2), ", ", round(estimate + 1.96 * std.error, 2), ")", sep = "") else fmt_ci(estimate, estimate - 1.96 * std.error, estimate + 1.96 * std.error)) %>%
+    mutate(estimate = fmt_ci(estimate, estimate - 1.96 * std.error, estimate + 1.96 * std.error)) %>%
     select(y, x, estimate) %>%
     tidyr::spread(x,estimate) %>%
     ungroup()
@@ -49,7 +64,7 @@ health_res = function (dat, agevar, outcome, covar, label, style = "html") {
 
   table = res[match,] %>%
     mutate(y = outcome) %>%
-    mutate_at(vars(all_of(label)), list(~replace(., is.na(.), "-")))
+    mutate_at(vars(all_of(agevar)), list(~replace(., is.na(.), "-")))
 
   return(table)
 
@@ -61,7 +76,7 @@ health_n = function (dat, agevar, outcome, covar, label) {
     select(all_of(agevar), all_of(outcome), all_of(covar))%>%
     tidyr::pivot_longer(all_of(outcome), names_to = "y", values_to = "yvalue") %>%
     tidyr::pivot_longer(all_of(agevar), names_to = "x", values_to = "xvalue") %>%
-    mutate(x = factor(x, levels = agevar, labels = label)) %>%
+    mutate(x = factor(x, levels = agevar)) %>%
     group_by(y, x) %>%
     na.omit() %>%
     summarise(n = length(which(!is.na(yvalue)))) %>%
@@ -72,7 +87,7 @@ health_n = function (dat, agevar, outcome, covar, label) {
 
   n = n[match,] %>%
     mutate(y = outcome) %>%
-    mutate_at(vars(all_of(label)), list(~replace(., is.na(.), "-")))
+    mutate_at(vars(all_of(agevar)), list(~replace(., is.na(.), "-")))
 
   return(n)
 
@@ -87,9 +102,18 @@ health_n = function (dat, agevar, outcome, covar, label) {
 #' @param agevar A character vector indicating the names of the biological aging measures.
 #' @param outcome A character vector indicating the name of the healthspan-related characteristics.
 #' @param label A character vector indicating the labels of the biological aging measures.
-#' @param format Output format: "html" (default; htmlTables) or "markdown"
-#'   (compact pipe tables with Sex / Race/ethnicity / Age section headers that
-#'   render on GitHub and in R Markdown; use the chunk option results = "asis").
+#' @param format Output format: "html" (default; compact journal-style
+#'   htmlTables) or "markdown" (compact pipe tables that render on GitHub and in
+#'   R Markdown and can be copied as text; use the chunk option
+#'   results = "asis"). Both have Full sample / Sex / Race/ethnicity / Age
+#'   section rows.
+#' @param outcome_label Optional row labels for the outcomes, named by outcome
+#'   (e.g. c(health = "Self-rated health")) or in the order of \code{outcome}.
+#'   Defaults to the variable names.
+#' @param cgroup Optional column-spanner labels over the measure columns
+#'   (format = "html" only), e.g. c("Original", "Modified", "Homeostatic dysregulation").
+#' @param n.cgroup Number of measure columns under each \code{cgroup} label,
+#'   e.g. c(2, 2, 2).
 #' @return The result is a list with two elements (table and  n). The regression table can be drawn by typing 'table'. The sample size table can be drawn by typing 'n'.
 #' @note Chronological age, gender, and race/ethnicity variables need to be named "age", "gender", and "race".
 #' @examples
@@ -123,7 +147,8 @@ health_n = function (dat, agevar, outcome, covar, label) {
 #' @import broom
 #' @import htmlTable
 
-table_health = function (data, agevar, outcome, label, format = c("html", "markdown")) {
+table_health = function (data, agevar, outcome, label, format = c("html", "markdown"),
+                          outcome_label = NULL, cgroup = NULL, n.cgroup = NULL) {
 
   format = match.arg(format)
 
@@ -138,12 +163,12 @@ table_health = function (data, agevar, outcome, label, format = c("html", "markd
                                    ifelse(age>=60&age<=80,3,"NA"))))
 
   #full sample
-  table1 = health_res(dat, agevar, outcome, covar = c("age", "gender"), label, style = format)
+  table1 = health_res(dat, agevar, outcome, covar = c("age", "gender"), label)
   n1 = health_n(dat, agevar, outcome, covar = c("age", "gender"), label)
 
   #gender stratification
   dat_gender = split(dat, dat$gender)
-  table2 = lapply(dat_gender, function(x) health_res(x, agevar, outcome, covar = "age", label, style = format))
+  table2 = lapply(dat_gender, function(x) health_res(x, agevar, outcome, covar = "age", label))
   table2 = do.call("rbind", table2)
 
   n2 = lapply(dat_gender, function(x) health_n(x, agevar, outcome, covar = "age", label))
@@ -151,7 +176,7 @@ table_health = function (data, agevar, outcome, label, format = c("html", "markd
 
   #race stratification
   dat_race = split(dat, dat$race)
-  table3 = lapply(dat_race, function(x) health_res(x, agevar, outcome, covar = c("age","gender"), label, style = format))
+  table3 = lapply(dat_race, function(x) health_res(x, agevar, outcome, covar = c("age","gender"), label))
   table3 = do.call("rbind", table3)
 
   n3 = lapply(dat_race, function(x) health_n(x, agevar, outcome, covar = c("age","gender"), label))
@@ -160,7 +185,7 @@ table_health = function (data, agevar, outcome, label, format = c("html", "markd
   #age stratification
   dat_age = split(dat, dat$age_cat)
   dat_age$'NA' = NULL
-  table4 = lapply(dat_age, function(x) health_res(x, agevar, outcome, covar = c("age","gender"), label, style = format))
+  table4 = lapply(dat_age, function(x) health_res(x, agevar, outcome, covar = c("age","gender"), label))
   table4 = do.call("rbind", table4)
 
   n4 = lapply(dat_age, function(x) health_n(x, agevar, outcome, covar = c("age","gender"), label))
@@ -170,13 +195,7 @@ table_health = function (data, agevar, outcome, label, format = c("html", "markd
   table = rbind(table1, table2, table3, table4)
   n = rbind(n1, n2, n3, n4)
 
-  #row-group labels and counts, computed from the strata actually present
   k = length(outcome)
-  rgroup = c("Full Sample", label_gender(names(dat_gender)),
-             label_race(names(dat_race)), label_agecat(names(dat_age)))
-  n.rgroup = rep(k, length(rgroup))
-  n.tspanner = k * c(1, length(dat_gender), length(dat_race), length(dat_age))
-  align = strrep("l", ncol(table) - 1)
 
   table_cap = "Table 2. Associations of biological aging measures with healthspan-related characteristics.
                        Coefficients are from linear regressions of healthspan-related characteristics on biological aging measures.
@@ -186,61 +205,30 @@ table_health = function (data, agevar, outcome, label, format = c("html", "markd
                        KDM Biological Age and Levine Phenotypic Age measures were differenced from chronological age for analysis (i.e. values = BA-CA).
                        These differenced values were then standardized to have M=0, SD=1 separately for men and women within the analysis sample so that effect-sizes are denominated in terms of a sex-specific 1 SD unit increase in biological age advancement.
                        Models included covariates for chronological age and sex.
-                       The original KDM Biological Age algorithm (left-most column) was projected onto data from NHANES 2007-2010 only because other NHANES IV waves did not include spirometry measurements.
-                       The original Levine Phenotypic Age algorithm (second column from left) was projected onto data from NHANES 1999-2010 and 2015-2023 only because the intervening waves did not include CRP measurements.
+                       The original KDM Biological Age algorithm was projected onto data from NHANES 2007-2010 only because other NHANES IV waves did not include spirometry measurements.
+                       The original Levine Phenotypic Age algorithm was projected onto data from NHANES 1999-2010 and 2015-2023 only because the intervening waves did not include CRP measurements.
                        Walk speed was measured only in NHANES 1999-2002 and is available only for participants aged 50 and older.
                        Grip strength was measured only in NHANES 2011-2014."
 
+  sec = rep(md_sections(length(dat_gender), length(dat_race), length(dat_age)), each = k)
+  grp = rep(c("Full sample", label_gender(names(dat_gender)), label_race(names(dat_race)),
+              sub("^Age ", "", label_agecat(names(dat_age)))), each = k)
+  header = md_label(label)
+  cells = matrix(as.character(as.matrix(table[, -1])), nrow = nrow(table))
+  ncells = matrix(fmt_n(as.matrix(n[, -1])), nrow = nrow(n))
+  rows = rep(row_labels(outcome, outcome_label), times = nrow(table) / k)
+  note = sub("^Table 2\\.[^.]*\\.\\s*", "", gsub("\\s+", " ", table_cap))
+  cap = "Table 2. \u03b2 (95% CI) for healthspan-related characteristics per 1 SD of each biological aging measure"
+  cap_n = "Table 2.1. Sample sizes for the models in Table 2"
+
   if (format == "markdown") {
-    sec = rep(md_sections(length(dat_gender), length(dat_race), length(dat_age)), each = k)
-    grp = rep(c("Full sample", label_gender(names(dat_gender)), label_race(names(dat_race)),
-                sub("^Age ", "", label_agecat(names(dat_age)))), each = k)
-    header = c("", md_label(label))
-    cells = matrix(as.character(as.matrix(table[, -1])), nrow = nrow(table))
-    ncells = matrix(fmt_n(as.matrix(n[, -1])), nrow = nrow(n))
-    rows = as.character(table[["y"]])
-    note = sub("^Table 2\\.[^.]*\\.\\s*", "", gsub("\\s+", " ", table_cap))
-    return(list(table = as_bioage_md(md_grouped(cells, rows, grp, sec, header), caption = "Table 2. Associations of biological aging measures with healthspan-related characteristics: linear regression coefficient (95% CI)", note = note),
-                n = as_bioage_md(md_grouped(ncells, rows, grp, sec, header), caption = "Table 2.1. Sample sizes for the regressions in Table 2")))
+    return(list(table = as_bioage_md(md_grouped(cells, rows, grp, sec, c("", header)), caption = cap, note = note),
+                n = as_bioage_md(md_grouped(ncells, rows, grp, sec, c("", header)), caption = cap_n)))
   }
 
-  #make final table
-  table = htmlTable::htmlTable(table[,-1],
-                       rnames = table$y,
-                       align = align,
-                       rgroup = rgroup,
-                       n.rgroup = n.rgroup,
-                       tspanner = c("b (95% CI)",
-                                    "Stratified by Gender",
-                                    "Stratified by Race",
-                                    "Stratified by Age"),
-                       n.tspanner = n.tspanner,
-                       css.rgroup = "font-weight: 900; text-align: left; font-size: 0.77em;",
-                       css.tspanner = "font-weight: 900; text-align: center; font-size: 0.77em;",
-                       css.cell = rbind(rep("width: 600px; font-size: 0.77em;", times=ncol(table)),
-                                        matrix("width: 600px; font-size: 0.77em;", ncol=ncol(table), nrow=nrow(table))),
-                       caption = table_cap)
-
-  n = htmlTable::htmlTable(n[,-1],
-                           rnames = n$y,
-                           align = align,
-                           rgroup = rgroup,
-                           n.rgroup = n.rgroup,
-                           tspanner = c("n",
-                                        "Stratified by Gender",
-                                        "Stratified by Race",
-                                        "Stratified by Age"),
-                           n.tspanner = n.tspanner,
-                           css.rgroup = "font-weight: 900; text-align: left; font-size: 0.8em;",
-                           css.tspanner = "font-weight: 900; text-align: center; font-size: 0.8em;",
-                           css.cell = rbind(rep("width: 600px; font-size: 0.8em;", times=ncol(n)),
-                                            matrix("width: 600px; font-size: 0.8em;", ncol=ncol(n), nrow=nrow(n))),
-                           caption = "Table 2.1. Sample sizes for regression in Table 2.
-                       Coefficients are from linear regressions of healthspan-related characteristics on biological aging measures.")
-
-  result = list(table = table, n = n)
-
-  return(result)
-
+  list(table = journal_table(cells, rows, grp, sec, header, caption = cap, note = note,
+                             cgroup = cgroup, n.cgroup = n.cgroup, row_header = "Outcome"),
+       n = journal_table(ncells, rows, grp, sec, header, caption = cap_n,
+                         cgroup = cgroup, n.cgroup = n.cgroup, row_header = "Outcome"))
 
 }

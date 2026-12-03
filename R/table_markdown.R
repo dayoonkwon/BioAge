@@ -28,30 +28,50 @@ md_pipe = function(m, header) {
   esc = function(x) gsub("|", "\\|", x, fixed = TRUE)
   line = function(x) paste0("| ", paste(esc(x), collapse = " | "), " |")
   align = paste0("|:--|", paste(rep("--:", length(header) - 1), collapse = "|"), "|")
+  # body cells: non-breaking spaces so each estimate stays on one line
+  m[] = gsub(" ", "\u00a0", m, fixed = TRUE)
   c(line(header), align, apply(m, 1, line))
+}
+
+# Keep a first-column label on one line: spaces become non-breaking spaces
+# and a word joiner follows "/" and "-" so browsers cannot wrap there
+md_nobreak = function(x) {
+  x = gsub(" ", "\u00a0", x, fixed = TRUE)
+  gsub("([/-])", "\\1\u2060", x)
 }
 
 # Build a grouped pipe table.
 #   cells   character matrix, one row per table row (no row-label column)
 #   row_lab row labels (e.g. outcome names); "" for one-row strata
 #   grp     stratum label of each row (e.g. "Men")
-#   sec     section label of each row ("" for the full sample, "Sex", ...)
+#   sec     section label of each row ("Full sample", "Sex", ...)
+# A stratum whose label equals its section label (the full sample) has no
+# subheader: its rows sit directly under the bold section row, or, for a
+# single unlabelled row, the bold section label carries the values itself.
 md_grouped = function(cells, row_lab, grp, sec, header) {
-  ind = "&emsp;"
+  ind = strrep("\u00a0", 4)
   blank = rep("", ncol(cells))
+  bold = function(x) paste0("**", md_nobreak(x), "**")
+  it = function(x) paste0("*", md_nobreak(x), "*")
+  lab = function(x, lvl) paste0(strrep(ind, lvl), md_nobreak(x))
   out = list()
   add = function(x) out[[length(out) + 1]] <<- x
   for (s in unique(sec)) {
     rs = which(sec == s)
-    lvl = if (nzchar(s)) 1 else 0
-    if (nzchar(s)) add(c(paste0("**", s, "**"), blank))
+    if (length(rs) == 1 && grp[rs] == s && !nzchar(row_lab[rs])) {
+      add(c(bold(s), cells[rs, ]))
+      next
+    }
+    add(c(bold(s), blank))
     for (g in unique(grp[rs])) {
       rr = rs[grp[rs] == g]
-      if (length(rr) == 1 && !nzchar(row_lab[rr])) {
-        add(c(paste0(strrep(ind, lvl), g), cells[rr, ]))
+      if (g == s) {
+        for (r in rr) add(c(lab(row_lab[r], 1), cells[r, ]))
+      } else if (length(rr) == 1 && !nzchar(row_lab[rr])) {
+        add(c(lab(g, 1), cells[rr, ]))
       } else {
-        add(c(paste0(strrep(ind, lvl), "*", g, "*"), blank))
-        for (r in rr) add(c(paste0(strrep(ind, lvl + 1), row_lab[r]), cells[r, ]))
+        add(c(paste0(ind, it(g)), blank))
+        for (r in rr) add(c(lab(row_lab[r], 2), cells[r, ]))
       }
     }
   }
@@ -60,7 +80,7 @@ md_grouped = function(cells, row_lab, grp, sec, header) {
 
 # Section label for each stratum group: full sample, sex, race, age
 md_sections = function(n_gender, n_race, n_age) {
-  c("", rep("Sex", n_gender), rep("Race/ethnicity", n_race), rep("Age", n_age))
+  c("Full sample", rep("Sex", n_gender), rep("Race/ethnicity", n_race), rep("Age", n_age))
 }
 
 # Wrap lines (and an optional caption) as a printable markdown object

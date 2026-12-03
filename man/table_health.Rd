@@ -4,7 +4,16 @@
 \alias{table_health}
 \title{table_health}
 \usage{
-table_health(data, agevar, outcome, label, format = c("html", "markdown"))
+table_health(
+  data,
+  agevar,
+  outcome,
+  label,
+  format = c("html", "markdown"),
+  outcome_label = NULL,
+  cgroup = NULL,
+  n.cgroup = NULL
+)
 }
 \arguments{
 \item{data}{A dataset with projected biological aging measures for analysis.}
@@ -15,9 +24,21 @@ table_health(data, agevar, outcome, label, format = c("html", "markdown"))
 
 \item{label}{A character vector indicating the labels of the biological aging measures.}
 
-\item{format}{Output format: "html" (default; htmlTables) or "markdown"
-(compact pipe tables with Sex / Race/ethnicity / Age section headers that
-render on GitHub and in R Markdown; use the chunk option results = "asis").}
+\item{format}{Output format: "html" (default; compact journal-style
+htmlTables) or "markdown" (compact pipe tables that render on GitHub and in
+R Markdown and can be copied as text; use the chunk option
+results = "asis"). Both have Full sample / Sex / Race/ethnicity / Age
+section rows.}
+
+\item{outcome_label}{Optional row labels for the outcomes, named by outcome
+(e.g. c(health = "Self-rated health")) or in the order of \code{outcome}.
+Defaults to the variable names.}
+
+\item{cgroup}{Optional column-spanner labels over the measure columns
+(format = "html" only), e.g. c("Original", "Modified", "Homeostatic dysregulation").}
+
+\item{n.cgroup}{Number of measure columns under each \code{cgroup} label,
+e.g. c(2, 2, 2).}
 }
 \value{
 The result is a list with two elements (table and  n). The regression table can be drawn by typing 'table'. The sample size table can be drawn by typing 'n'.
