@@ -239,6 +239,29 @@ table3_md$n
 ## Step 3: Project biological aging measures onto new data
 In this example, the projection dataset is the 2016 Venous Blood Study dataset from the US Health and Retirement Study (data are not included in the package but are available from the HRS). For this analysis, HRS data were previously cleaned and units of measure and variable names were harmonized to match the NHANES data included with the package. All algorithms were trained using the NHANES III data and projected into the HRS using the `hd_calc`, `kdm_calc`, and `phenoage_calc` functions of the `BioAge` package.
 
+### Required columns
+To project into your own data, the data need the columns below, with the same names and units as the NHANES data in the package. The full list of variables is in `data-raw/NHANES_codebook.csv`. Log-transformed biomarkers use log(1 + x), the same as in the NHANES data. Apply the same unit conversions and transformations to your data before calling `hd_calc`, `kdm_calc`, or `phenoage_calc`.
+
+| Column | Description | Unit | Used by |
+|:-------|:------------|:-----|:--------|
+| `sampleID` | Participant ID | | All |
+| `age` | Chronological age | years | All |
+| `gender` | 1: male; 2: female | | All (training is separate for men and women) |
+| `albumin` | Albumin | g/dL | HD, KDM |
+| `albumin_gL` | Albumin | g/L | PhenoAge |
+| `alp` | Alkaline phosphatase | U/L | HD, KDM, PhenoAge |
+| `lymph` | Lymphocyte percent | % | HD, KDM, PhenoAge |
+| `mcv` | Mean cell volume | fL | HD, KDM, PhenoAge |
+| `lncreat` | log(1 + creatinine) | creatinine in mg/dL | HD, KDM |
+| `creat_umol` | Creatinine | umol/L | PhenoAge |
+| `lncrp` | log(1 + C-reactive protein) | CRP in mg/dL | HD, KDM, PhenoAge |
+| `hba1c` | Glycohemoglobin | % | HD, KDM |
+| `glucose_mmol` | Serum glucose | mmol/L | PhenoAge |
+| `wbc` | White blood cell count | 1000 cells/uL | HD, KDM, PhenoAge |
+| `rdw` | Red cell distribution width | % | HD, KDM, PhenoAge |
+
+These are the biomarkers used in this vignette. If you use a different biomarker set, check the name and unit of each one in the codebook.
+
 ```{r, eval = FALSE}
 #The HRS dataset is loaded from my local drive that has previously been downloaded and cleaned
 newdata = HRS %>%
@@ -251,9 +274,10 @@ newdata = HRS %>%
                          ifelse(gender == "Men", 1, NA)),
          albumin_gL = albumin * 10,
          creat_umol = creat * 88.4017,
-         lncreat_umol = log(creat_umol),
+         lncreat = log(1 + creat),
+         lncreat_umol = log(1 + creat_umol),
          crp = crp / 10,
-         lncrp = log(crp),
+         lncrp = log(1 + crp),
          glucose_mmol = glucose*0.0555) %>%
   group_by(gender) %>%
   mutate_at(vars(albumin:creat,crp,hba1c:glucose),
