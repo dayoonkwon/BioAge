@@ -1,0 +1,403 @@
+---
+output: github_document
+---
+
+<!-- README.md is generated from README.Rmd. Please edit that file -->
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>",
+  fig.path = "man/figures/README-",
+  warning = FALSE,
+  message = FALSE
+)
+```
+
+# BioAge
+
+This package measures biological aging using data from the National
+Health and Nutrition Examination Survey (NHANES). The package uses
+published biomarker algorithms to calculate three biological aging
+measures: Klemera-Doubal Method (KDM) biological age, phenotypic age,
+and homeostatic dysregulation.
+
+**Citing the package**
+
+Kwon, D., Belsky, D.W. A toolkit for quantification of biological age from blood chemistry and organ function test data: BioAge. GeroScience 43, 2795–2808 (2021). https://doi.org/10.1007/s11357-021-00480-5
+
+
+## Installation (via devtools):
+
+You can install the released version of BioAge from
+(<https://github.com/dayoonkwon/BioAge>) with:
+
+``` r
+install.packages("devtools")
+devtools::install_github("dayoonkwon/BioAge")
+```
+
+## Example
+
+This serves as an example of training biological aging measures using the
+NHANES III (1988 - 1994) and projecting into NHANES IV (1999 - 2018 and 2021 - 2023) dataset. It also provides
+documentation for fit parameters contained in the `BioAge` package. The
+cleaned NHANES dataset is loaded as the dataset `NHANES3` and `NHANES4`.
+The original KDM bioage and phenoage values are saved as `kdm0` and
+`phenoage0` as part of NHANES dataset.
+
+``` {r}
+library(BioAge) #topic of example
+library(dplyr)
+```
+
+## Step 1: train algorithms in NHANES III and project biological aging measures in NHANES IV
+
+I train in the NHANES III and project biological aging measures into the
+NHANES IV by using the `hd_nhanes`, `kdm_nhanes`, and `phenoage_nhanes`
+function of the `BioAge` package.
+
+``` {r}
+#HD using NHANES (separate training for men and women)
+hd = hd_nhanes(biomarkers=c("albumin","alp","lncrp","totchol","lncreat","hba1c","sbp","bun","uap","lymph","mcv","wbc"))
+
+#KDM bioage using NHANES (separate training for men and women)
+kdm = kdm_nhanes(biomarkers=c("albumin","alp","lncrp","totchol","lncreat","hba1c","sbp","bun","uap","lymph","mcv","wbc"))
+
+#phenoage using NHANES
+phenoage = phenoage_nhanes(biomarkers=c("albumin_gL","alp","lncrp","totchol","lncreat_umol","hba1c","sbp","bun","uap","lymph","mcv","wbc"))
+```
+
+## Step 2: compare original KDM bioage and phenoage algorithms with algorithms composed with new biomarker set 
+
+The projected data and estimated models are saved as part of the
+list structure. The dataset can be drawn by typing `data`. The model can be drawn by typing `fit`. 
+
+``` {r}
+#assemble NHANES IV dataset with projected biological aging measures for analysis
+data = merge(hd$data, kdm$data) %>% merge(., phenoage$data)
+```
+
+### Figure1. Association of biological aging measures with chronological age in NAHNES IV dataset 
+
+In the figure below, the graphs titled "KDM Biological Age" and "Levine Phenotypic Age" show measures based on the original biomarker sets published in [Levine 2013 J Geron A](https://doi.org/10.1093/gerona/gls233) and [Levine et al. 2018 AGING](https://doi.org/10.18632/aging.101414). The remaining graphs shows the new measures computed with the biomarker set specified within this code.
+
+```{r, fig.width=13, fig.height=9}
+#select biological age variables
+agevar = c("kdm0","phenoage0","kdm","phenoage","hd","hd_log")
+
+#prepare labels
+label = c("KDM\nBiological Age",
+          "Levine\nPhenotypic Age",
+          "Modified-KDM\nBiological Age",
+          "Modified-Levine\nPhenotypic Age",
+          "Homeostatic\nDysregulation",
+          "Log\nHomeostatic\nDysregulation")
+
+#plot age vs bioage
+plot_ba(data, agevar, label)
+```
+
+### Figure2. Correlations among biological aging measures
+
+The figure plots associations among the different biological aging measures. Cells below the diagonal show scatter plots of the measures listed above the cell (x-axis) and to the right (y-axis). Cells above the diagonal show the Pearson correlations for the measures listed below the cell and to the left. For this analysis, KDM Biological Age and Levine Phenotypic Age measures are differenced from chronological age (i.e. plotted values = BA-CA).
+
+```{r, fig.width=9, fig.height=9}
+#select biological age variables
+agevar = c("kdm_advance0","phenoage_advance0","kdm_advance","phenoage_advance","hd","hd_log")
+
+#prepare labels
+#values should be formatted for displaying along diagonal of the plot
+#names should be used to match variables and order is preserved
+label = c(
+  "kdm_advance0"="KDM\nBiological Age\nAdvancement",
+  "phenoage_advance0"="Levine\nPhenotypic Age\nAdvancement",
+  "kdm_advance"="Modified-KDM\nBiological Age\nAdvancement",
+  "phenoage_advance"="Modified-Levine\nPhenotypic Age\nAdvancement",
+  "hd" = "Homeostatic\nDysregulation",
+  "hd_log" = "Log\nHomeostatic\nDysregulation")
+
+#use variable name to define the axis type ("int" or "float")
+axis_type = c(
+  "kdm_advance0"="float",
+  "phenoage_advance0"="float",
+  "kdm_advance"="float",
+  "phenoage_advance"="float",
+  "hd"="float",
+  "hd_log"="float")
+
+#plot BAA corplot
+plot_baa(data,agevar,label,axis_type)
+```
+
+### Tables. Associations of biological aging measures with mortality, healthspan and socioeconomic circumstances
+
+The `table_surv`, `table_health` and `table_ses` functions return compact journal-style HTML tables by default (shown below as images, because GitHub does not display HTML table styling). With `format = "markdown"` they return the same results as plain pipe tables that can be copied as text and render on GitHub or in an R Markdown report; use the chunk option `results = "asis"`. Expand "Copyable table" under each image to see them. Each function returns a list: the regression table is `table` and the sample sizes are `n`.
+
+Column key: Original = algorithm with the originally published biomarker set; Modified (Mod.) = algorithm trained with the biomarker set above; KDM = KDM Biological Age Advancement; PhenoAge = Levine Phenotypic Age Advancement; HD = Homeostatic Dysregulation (raw and log).
+
+```{r, include = FALSE}
+## Save an htmlTable as a PNG at 2x resolution with headless Chrome, for display on GitHub
+chrome_path = function() {
+  cand = c(Sys.getenv("CHROME"),
+           "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+           Sys.which(c("google-chrome", "chromium", "chromium-browser", "chrome")))
+  cand = cand[nzchar(cand) & file.exists(cand)]
+  if (!length(cand)) stop("Chrome not found; set the CHROME environment variable")
+  cand[1]
+}
+save_table_png = function(x, file, zoom = 2) {
+  html = tempfile(fileext = ".html")
+  profile = tempfile("chrome-profile")
+  on.exit(unlink(c(html, profile), recursive = TRUE))
+  writeLines(c("<!DOCTYPE html><html><head><meta charset='utf-8'></head>",
+               "<body style='margin: 0; background: #fff;'>",
+               "<div id='t' style='display: inline-block; padding: 12px; background: #fff;'>",
+               as.character(x), "</div>",
+               "<script>var r = document.getElementById('t').getBoundingClientRect();",
+               "document.title = Math.ceil(r.width) + 'x' + Math.ceil(r.height);</script>",
+               "</body></html>"), html)
+  url = paste0("file://", normalizePath(html))
+  base = c("--headless=new", "--disable-gpu", "--hide-scrollbars", paste0("--user-data-dir=", profile))
+  dom = system2(chrome_path(), c(base, "--window-size=2000,4000", "--dump-dom", shQuote(url)),
+                stdout = TRUE, stderr = FALSE)
+  size = as.integer(strsplit(sub(".*<title>([0-9]+x[0-9]+)</title>.*", "\\1", paste(dom, collapse = "")), "x")[[1]])
+  system2(chrome_path(), c(base, paste0("--force-device-scale-factor=", zoom),
+                           paste0("--window-size=", size[1], ",", size[2]),
+                           shQuote(paste0("--screenshot=", normalizePath(file, mustWork = FALSE))), shQuote(url)),
+          stdout = FALSE, stderr = FALSE)
+  invisible(file)
+}
+```
+
+```{r}
+#order the measures so that the columns are grouped by measure
+agevar = c("kdm_advance0","kdm_advance","phenoage_advance0","phenoage_advance","hd","hd_log")
+
+#HTML tables: measures as column spanners, variants as column labels
+html_label = c("Original", "Modified", "Original", "Modified", "Raw", "Log")
+cgroup = c("KDM Biological Age", "Levine Phenotypic Age", "Homeostatic Dysregulation")
+n.cgroup = c(2, 2, 2)
+
+#copyable markdown tables (no column spanners)
+tab_label = c("KDM", "Mod. KDM", "PhenoAge", "Mod. PhenoAge", "HD", "log HD")
+
+#readable row labels
+outcome_label = c(health = "Self-rated health", adl = "ADL difficulties", lnwalkspeed = "Walk speed (log)")
+
+#walk speed: lnwalk is the log of the 20-ft walk time, so log walk speed (ft/s) = log(20) - lnwalk
+data$lnwalkspeed = log(20) - data$lnwalk
+exposure_label = c(edu = "Education", annual_income = "Annual income", poverty_ratio = "Income-to-poverty ratio")
+```
+
+```{r}
+table1 = table_surv(data, agevar, html_label, cgroup = cgroup, n.cgroup = n.cgroup)
+table1_md = table_surv(data, agevar, tab_label, format = "markdown")
+```
+
+```{r, echo = FALSE}
+save_table_png(table1$table, "man/figures/README-table1.png")
+knitr::include_graphics("man/figures/README-table1.png", dpi = 192)
+```
+
+```{=html}
+<details><summary>Copyable table</summary>
+```
+
+```{r, results = "asis"}
+table1_md$table
+```
+
+```{=html}
+</details>
+```
+
+```{r, echo = FALSE}
+save_table_png(table1$n, "man/figures/README-table1_1.png")
+knitr::include_graphics("man/figures/README-table1_1.png", dpi = 192)
+```
+
+```{=html}
+<details><summary>Copyable table</summary>
+```
+
+```{r, results = "asis"}
+table1_md$n
+```
+
+```{=html}
+</details>
+```
+
+```{r}
+table2 = table_health(data, agevar, outcome = c("health","adl","lnwalkspeed"), html_label,
+                      outcome_label = outcome_label, cgroup = cgroup, n.cgroup = n.cgroup)
+table2_md = table_health(data, agevar, outcome = c("health","adl","lnwalkspeed"), tab_label,
+                         format = "markdown", outcome_label = outcome_label)
+```
+
+```{r, echo = FALSE}
+save_table_png(table2$table, "man/figures/README-table2.png")
+knitr::include_graphics("man/figures/README-table2.png", dpi = 192)
+```
+
+Higher self-rated health scores and more ADL difficulties indicate worse health, so positive coefficients mean worse health with older biological age; for walk speed, higher values mean faster walking, so negative coefficients mean slower walking. Grip strength (NHANES 2011-2014 only) is not shown because CRP was not measured in those waves, so modified KDM cannot be computed.
+
+```{=html}
+<details><summary>Copyable table</summary>
+```
+
+```{r, results = "asis"}
+table2_md$table
+```
+
+```{=html}
+</details>
+```
+
+```{r, echo = FALSE}
+save_table_png(table2$n, "man/figures/README-table2_1.png")
+knitr::include_graphics("man/figures/README-table2_1.png", dpi = 192)
+```
+
+```{=html}
+<details><summary>Copyable table</summary>
+```
+
+```{r, results = "asis"}
+table2_md$n
+```
+
+```{=html}
+</details>
+```
+
+```{r}
+table3 = table_ses(data, agevar, exposure = c("edu","annual_income","poverty_ratio"), html_label,
+                   exposure_label = exposure_label, cgroup = cgroup, n.cgroup = n.cgroup)
+table3_md = table_ses(data, agevar, exposure = c("edu","annual_income","poverty_ratio"), tab_label,
+                      format = "markdown", exposure_label = exposure_label)
+```
+
+```{r, echo = FALSE}
+save_table_png(table3$table, "man/figures/README-table3.png")
+knitr::include_graphics("man/figures/README-table3.png", dpi = 192)
+```
+
+```{=html}
+<details><summary>Copyable table</summary>
+```
+
+```{r, results = "asis"}
+table3_md$table
+```
+
+```{=html}
+</details>
+```
+
+```{r, echo = FALSE}
+save_table_png(table3$n, "man/figures/README-table3_1.png")
+knitr::include_graphics("man/figures/README-table3_1.png", dpi = 192)
+```
+
+```{=html}
+<details><summary>Copyable table</summary>
+```
+
+```{r, results = "asis"}
+table3_md$n
+```
+
+```{=html}
+</details>
+```
+
+## Step 3: Project biological aging measures onto new data
+In this example, the projection dataset is from the CALERIE randomized controlled trial (data are not included in the package). For this analysis, CALERIE data were previously cleaned and units of measure and variable names were harmonized to match the NHANES data included with the package. All algorithms were trained using the NHANES III data and projected into the CALERIE using the `hd_calc`, `kdm_calc`, and `phenoage_calc` functions of the `BioAge` package.
+
+```{r, echo=FALSE}
+## read the local CALERIE Stata file (not distributed with the package);
+## set the environment variable CALERIE_DTA to its path, e.g. in ~/.Renviron
+CALERIE = haven::zap_labels(haven::read_dta(Sys.getenv("CALERIE_DTA", "CALERIE_BAdataR1a.dta"))) %>%
+  select(deidnum, gender, race3, lymppa, albumin, alphos, bun, creat, tgls, wbc, totchol, crp, sbp, ua, myage,
+         fu, CR, hba1c, lncrp, lncreat, lnhba1c, lnbun, lnalphos, lnua, mcv, BA, BAgain, HD, HDgain, baseage, CAgain) %>%
+  transmute(sampleID = paste0(deidnum,"_",fu), deidnum, gender, race=race3, lymph=lymppa, albumin, alp=alphos, bun, creat, glucose=tgls,
+            wbc, totchol, crp, sbp, uap=ua, age=myage, fu, CR, hba1c, lncrp, lncreat, lnhba1c, lnbun,
+            lnalp=lnalphos, lnuap=lnua, mcv, BA, BAgain, HD, HDgain, baseage, CAgain) %>%
+  mutate(race = ifelse(race == 1, 2, ifelse(race == 2, 3, ifelse(race == 3, 1, NA))),
+         albumin_gL=albumin*10,
+         creat_umol = creat*88.4017,
+         glucose_mmol = glucose*0.0555,
+         lncreat_umol = log(1+creat_umol))
+```
+
+### Projecting HD into the CALERIE using NHANES III
+For HD, the constructed variable is based on a malhanobis distance statistic, which is theoretically the distance between observations and a hypothetically healthy, young cohort.
+In this example, I train separately for men and women who are between the ages of 20 and 30 and not pregnant, and have observe biomarker data within clinically acceptable distributions.
+For clinical guidelines, I relied upon the ranges reported by the [Mayo Clinic website](http://www.mayomedicallaboratories.com/test-catalog/Clinical+and+Interpretive/8340).
+
+```{r}
+#The CALERIE dataset is loaded from my local drive that has previously been downloaded and cleaned
+#projecting HD into the CALERIE using NHANES III (separate training for gender)
+hd_fem = hd_calc(data = CALERIE %>%
+                      filter(gender == 2)%>%
+                      mutate(lncrp = log(1+crp)),
+                    reference = NHANES3_HDTrain %>%
+                      filter(gender == 2)%>%
+                      mutate(lncrp = log(1+crp)),
+                    biomarkers=c("albumin","alp","lncrp","totchol","lncreat","hba1c","sbp","bun","uap","lymph","mcv","wbc"))
+
+hd_male = hd_calc(data = CALERIE %>%
+                       filter(gender == 1)%>%
+                       mutate(lncrp = log(1+crp)),
+                     reference = NHANES3_HDTrain %>%
+                       filter(gender == 1)%>%
+                       mutate(lncrp = log(1+crp)),
+                     biomarkers=c("albumin","alp","lncrp","totchol","lncreat","hba1c","sbp","bun","uap","lymph","mcv","wbc"))
+
+#pull the HD dataset
+hd_data = rbind(hd_fem$data, hd_male$data)
+```
+
+### Projecting KDM bioage into the CALERIE using NHANES III
+Having estimated biological aging models using NHANES III in "Step 1", I can project KDM bioage and phenoage into the CALERIE data by running `kdm_calc` and `phenoage_calc` and supplying a `fit` argument.
+
+```{r}
+#projecting KDM bioage into the CALERIE using NHANES III (separate training for gender)
+kdm_fem = kdm_calc(data = CALERIE %>%
+                        filter (gender == 2),
+                      biomarkers=c("albumin","alp","lncrp","totchol","lncreat","hba1c","sbp","bun","uap","lymph","mcv","wbc"),
+                   fit = kdm$fit$female,
+                   s_ba2 = kdm$fit$female$s_ba2)
+
+kdm_male = kdm_calc(data = CALERIE %>%
+                         filter (gender == 1),
+                       biomarkers=c("albumin","alp","lncrp","totchol","lncreat","hba1c","sbp","bun","uap","lymph","mcv","wbc"),
+                   fit = kdm$fit$male,
+                   s_ba2 = kdm$fit$male$s_ba2)
+
+#pull the KDM dataset
+kdm_data = rbind(kdm_fem$data, kdm_male$data)
+```
+
+### Projecting phenoage into the CALERIE using NHANES III
+
+```{r}
+phenoage_CALERIE = phenoage_calc(data = CALERIE,
+                            biomarkers = c("albumin_gL","alp","lncrp","totchol","lncreat_umol","hba1c","sbp","bun","uap","lymph","mcv","wbc"),
+                            fit = phenoage$fit)
+
+phenoage_data = phenoage_CALERIE$data
+
+#pull the full dataset
+newdata = left_join(CALERIE, hd_data[, c("sampleID", "hd", "hd_log")], by = "sampleID") %>%
+  left_join(., kdm_data[, c("sampleID", "kdm", "kdm_advance")], by = "sampleID") %>%
+  left_join(., phenoage_data[, c("sampleID","phenoage","phenoage_advance")], by = "sampleID") 
+```
+
+### Summary statistics of calculated biological aging measures for the CALERIE at pre-intervention baseline
+
+```{r}
+summary(newdata %>% filter(fu==0) %>% select(kdm, phenoage, hd, hd_log)) 
+```

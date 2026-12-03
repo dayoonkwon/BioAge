@@ -129,7 +129,7 @@ health_n = function (dat, agevar, outcome, covar, label) {
 #'                       agevar = c("kdm_advance0","phenoage_advance0",
 #'                                "kdm_advance","phenoage_advance",
 #'                                "hd","hd_log"),
-#'                       outcome = c("health","adl","lnwalk","grip_scaled"),
+#'                       outcome = c("health","adl","lnwalk"),
 #'                       label = c("KDM\nBiological Age\nAdvancement",
 #'                                 "Levine\nPhenotypic Age\nAdvancement",
 #'                                 "Modified-KDM\nBiological Age\nAdvancement",
@@ -197,18 +197,18 @@ table_health = function (data, agevar, outcome, label, format = c("html", "markd
 
   k = length(outcome)
 
-  table_cap = "Table 2. Associations of biological aging measures with healthspan-related characteristics.
-                       Coefficients are from linear regressions of healthspan-related characteristics on biological aging measures.
-                       Outcome variables were standardized to have M=0, SD=1 for analysis.
-                       Standardization was performed separately for men and women in the case of grip strength.
-                       Walk speed was log transformed prior to standardization to reduce skew.
-                       KDM Biological Age and Levine Phenotypic Age measures were differenced from chronological age for analysis (i.e. values = BA-CA).
-                       These differenced values were then standardized to have M=0, SD=1 separately for men and women within the analysis sample so that effect-sizes are denominated in terms of a sex-specific 1 SD unit increase in biological age advancement.
-                       Models included covariates for chronological age and sex.
-                       The original KDM Biological Age algorithm was projected onto data from NHANES 2007-2010 only because other NHANES IV waves did not include spirometry measurements.
-                       The original Levine Phenotypic Age algorithm was projected onto data from NHANES 1999-2010 and 2015-2023 only because the intervening waves did not include CRP measurements.
-                       Walk speed was measured only in NHANES 1999-2002 and is available only for participants aged 50 and older.
-                       Grip strength was measured only in NHANES 2011-2014."
+  # note: the walking sentence appears only when a walk outcome is in the table
+  has_walk = any(grepl("walk", outcome))
+  table_cap = paste(
+    "Table 2. Associations of biological aging measures with healthspan-related characteristics.",
+    "Coefficients are from linear regressions of healthspan-related characteristics on biological aging measures.",
+    "Outcome variables were standardized to have M=0, SD=1 for analysis.",
+    if (has_walk) "Walking was assessed with a 20-ft timed walk (NHANES 1999-2002, age 50+) and log transformed prior to standardization to reduce skew.",
+    "KDM Biological Age and Levine Phenotypic Age measures were differenced from chronological age for analysis (i.e. values = BA-CA).",
+    "These differenced values were then standardized to have M=0, SD=1 separately for men and women within the analysis sample so that effect-sizes are denominated in terms of a sex-specific 1 SD unit increase in biological age advancement.",
+    "Models included covariates for chronological age and sex.",
+    "The original KDM Biological Age algorithm was projected onto data from NHANES 2007-2010 only because other NHANES IV waves did not include spirometry measurements.",
+    "The original Levine Phenotypic Age algorithm was projected onto data from NHANES 1999-2010 and 2015-2023 only because the intervening waves did not include CRP measurements.")
 
   sec = rep(md_sections(length(dat_gender), length(dat_race), length(dat_age)), each = k)
   grp = rep(c("Full sample", label_gender(names(dat_gender)), label_race(names(dat_race)),

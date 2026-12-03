@@ -104,46 +104,137 @@ axis_type = c(
   "kdm_advance0"="float",
   "phenoage_advance0"="float",
   "kdm_advance"="float",
-  "phenoage_advance"="flot",
-  "hd"="flot",
+  "phenoage_advance"="float",
+  "hd"="float",
   "hd_log"="float")
 #plot BAA corplot
 plot_baa(data,agevar,label,axis_type)
 ```
 
+### Tables. Associations of biological aging measures with mortality, healthspan and socioeconomic circumstances
+
+The `table_surv`, `table_health` and `table_ses` functions return compact journal-style HTML tables by default. With `format = "markdown"` they return the same results as plain pipe tables that can be copied as text; use the chunk option `results = "asis"` (expand "Copyable table" under each table). Each function returns a list: the regression table is `table` and the sample sizes are `n`.
+
+Column key: Original = algorithm with the originally published biomarker set; Modified (Mod.) = algorithm trained with the biomarker set above; KDM = KDM Biological Age Advancement; PhenoAge = Levine Phenotypic Age Advancement; HD = Homeostatic Dysregulation (raw and log).
+
+```{r}
+#order the measures so that the columns are grouped by measure
+agevar = c("kdm_advance0","kdm_advance","phenoage_advance0","phenoage_advance","hd","hd_log")
+
+#HTML tables: measures as column spanners, variants as column labels
+html_label = c("Original", "Modified", "Original", "Modified", "Raw", "Log")
+cgroup = c("KDM Biological Age", "Levine Phenotypic Age", "Homeostatic Dysregulation")
+n.cgroup = c(2, 2, 2)
+
+#copyable markdown tables (no column spanners)
+tab_label = c("KDM", "Mod. KDM", "PhenoAge", "Mod. PhenoAge", "HD", "log HD")
+
+#readable row labels
+outcome_label = c(health = "Self-rated health", adl = "ADL difficulties", lnwalkspeed = "Walk speed (log)")
+exposure_label = c(edu = "Education", annual_income = "Annual income", poverty_ratio = "Income-to-poverty ratio")
+
+#walk speed: lnwalk is the log of the 20-ft walk time, so log walk speed (ft/s) = log(20) - lnwalk
+data$lnwalkspeed = log(20) - data$lnwalk
+```
+
 ### Table 1. Associations of biological aging measures with mortality
 
 ```{r}
-table1 = table_surv(data, agevar, label)
+table1 = table_surv(data, agevar, html_label, cgroup = cgroup, n.cgroup = n.cgroup)
+table1_md = table_surv(data, agevar, tab_label, format = "markdown")
+
 #pull table
 table1$table
+```
+
+<details><summary>Copyable table</summary>
+
+```{r, results = "asis"}
+table1_md$table
+```
+
+</details>
+
+```{r}
 #pull sample sizes
 table1$n
 ```
 
+<details><summary>Copyable table</summary>
+
+```{r, results = "asis"}
+table1_md$n
+```
+
+</details>
+
 ### Table 2. Associations of biological aging measures with healthspan-related characteristics
 
-The linear regression models and sample sizes in “Table 2” and “Table 3” below are saved as part of the list structure. 
-Regression model can be drawn by typing `table`.
-Sample size can be drawn by typing `n`.
-
 ```{r}
-table2 = table_health(data,agevar,outcome = c("health","adl","lnwalk","grip_scaled"), label)
+table2 = table_health(data, agevar, outcome = c("health","adl","lnwalkspeed"), html_label,
+                      outcome_label = outcome_label, cgroup = cgroup, n.cgroup = n.cgroup)
+table2_md = table_health(data, agevar, outcome = c("health","adl","lnwalkspeed"), tab_label,
+                         format = "markdown", outcome_label = outcome_label)
+
 #pull table
 table2$table
+```
+
+Higher self-rated health scores and more ADL difficulties indicate worse health, so positive coefficients mean worse health with older biological age; for walk speed, higher values mean faster walking, so negative coefficients mean slower walking. Grip strength (NHANES 2011-2014 only) is not shown because CRP was not measured in those waves, so modified KDM cannot be computed.
+
+<details><summary>Copyable table</summary>
+
+```{r, results = "asis"}
+table2_md$table
+```
+
+</details>
+
+```{r}
 #pull sample sizes
 table2$n
 ```
 
+<details><summary>Copyable table</summary>
+
+```{r, results = "asis"}
+table2_md$n
+```
+
+</details>
+
 ### Table 3. Associations of socioeconomic circumstances measures with measures of biological aging
 
 ```{r}
-table3 = table_ses(data,agevar,exposure = c("edu","annual_income","poverty_ratio"), label)
+table3 = table_ses(data, agevar, exposure = c("edu","annual_income","poverty_ratio"), html_label,
+                   exposure_label = exposure_label, cgroup = cgroup, n.cgroup = n.cgroup)
+table3_md = table_ses(data, agevar, exposure = c("edu","annual_income","poverty_ratio"), tab_label,
+                      format = "markdown", exposure_label = exposure_label)
+
 #pull table
 table3$table
+```
+
+<details><summary>Copyable table</summary>
+
+```{r, results = "asis"}
+table3_md$table
+```
+
+</details>
+
+```{r}
 #pull sample sizes
 table3$n
 ```
+
+<details><summary>Copyable table</summary>
+
+```{r, results = "asis"}
+table3_md$n
+```
+
+</details>
 
 ## Step 3: Project biological aging measures onto new data
 In this example, the projection dataset is the 2016 Venous Blood Study dataset from the US Health and Retirement Study (data are not included in the package but are available from the HRS). For this analysis, HRS data were previously cleaned and units of measure and variable names were harmonized to match the NHANES data included with the package. All algorithms were trained using the NHANES III data and projected into the HRS using the `hd_calc`, `kdm_calc`, and `phenoage_calc` functions of the `BioAge` package.

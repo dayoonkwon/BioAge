@@ -165,7 +165,10 @@ n.cgroup = c(2, 2, 2)
 tab_label = c("KDM", "Mod. KDM", "PhenoAge", "Mod. PhenoAge", "HD", "log HD")
 
 #readable row labels
-outcome_label = c(health = "Self-rated health", adl = "ADL difficulties", lnwalk = "Walk time (log)")
+outcome_label = c(health = "Self-rated health", adl = "ADL difficulties", lnwalkspeed = "Walk speed (log)")
+
+#walk speed: lnwalk is the log of the 20-ft walk time, so log walk speed (ft/s) = log(20) - lnwalk
+data$lnwalkspeed = log(20) - data$lnwalk
 exposure_label = c(edu = "Education", annual_income = "Annual income", poverty_ratio = "Income-to-poverty ratio")
 ```
 
@@ -242,19 +245,20 @@ table1_md$n
 </details>
 
 ``` r
-table2 = table_health(data, agevar, outcome = c("health","adl","lnwalk"), html_label,
+table2 = table_health(data, agevar, outcome = c("health","adl","lnwalkspeed"), html_label,
                       outcome_label = outcome_label, cgroup = cgroup, n.cgroup = n.cgroup)
-table2_md = table_health(data, agevar, outcome = c("health","adl","lnwalk"), tab_label,
+table2_md = table_health(data, agevar, outcome = c("health","adl","lnwalkspeed"), tab_label,
                          format = "markdown", outcome_label = outcome_label)
 ```
 
-<img src="man/figures/README-table2.png" alt="" width="956" />
+<img src="man/figures/README-table2.png" alt="" width="1018" />
 
-Higher outcome values mean worse health: poorer self-rated health, more
-difficulties with activities of daily living (ADL), and a longer
-(slower) walk time. Grip strength (NHANES 2011-2014 only) is not shown
-because CRP was not measured in those waves, so modified KDM cannot be
-computed.
+Higher self-rated health scores and more ADL difficulties indicate worse
+health, so positive coefficients mean worse health with older biological
+age; for walk speed, higher values mean faster walking, so negative
+coefficients mean slower walking. Grip strength (NHANES 2011-2014 only)
+is not shown because CRP was not measured in those waves, so modified
+KDM cannot be computed.
 
 <details><summary>Copyable table</summary>
 
@@ -270,65 +274,63 @@ each biological aging measure**
 | **Full sample** |  |  |  |  |  |  |
 |     Self-⁠rated health | 0.25 (0.23, 0.27) | 0.15 (0.14, 0.16) | 0.21 (0.20, 0.22) | 0.19 (0.18, 0.20) | 0.24 (0.23, 0.25) | 0.24 (0.23, 0.25) |
 |     ADL difficulties | 0.13 (0.10, 0.16) | 0.09 (0.08, 0.11) | 0.17 (0.16, 0.19) | 0.14 (0.13, 0.16) | 0.11 (0.10, 0.13) | 0.13 (0.11, 0.14) |
-|     Walk time (log) | \- | 0.10 (0.07, 0.12) | 0.21 (0.18, 0.24) | 0.15 (0.12, 0.17) | 0.14 (0.12, 0.17) | 0.17 (0.13, 0.20) |
+|     Walk speed (log) | \- | -0.10 (-0.12, -0.07) | -0.21 (-0.24, -0.18) | -0.15 (-0.17, -0.12) | -0.14 (-0.17, -0.12) | -0.17 (-0.20, -0.13) |
 | **Sex** |  |  |  |  |  |  |
 |     *Men* |  |  |  |  |  |  |
 |         Self-⁠rated health | 0.23 (0.20, 0.26) | 0.16 (0.15, 0.18) | 0.22 (0.20, 0.23) | 0.19 (0.18, 0.21) | 0.22 (0.21, 0.24) | 0.23 (0.21, 0.24) |
 |         ADL difficulties | 0.12 (0.08, 0.16) | 0.10 (0.08, 0.12) | 0.15 (0.13, 0.17) | 0.12 (0.10, 0.14) | 0.09 (0.07, 0.11) | 0.10 (0.08, 0.13) |
-|         Walk time (log) | \- | 0.08 (0.05, 0.12) | 0.16 (0.13, 0.20) | 0.10 (0.07, 0.14) | 0.12 (0.08, 0.15) | 0.13 (0.09, 0.17) |
+|         Walk speed (log) | \- | -0.08 (-0.12, -0.05) | -0.16 (-0.20, -0.13) | -0.10 (-0.14, -0.07) | -0.12 (-0.15, -0.08) | -0.13 (-0.17, -0.09) |
 |     *Women* |  |  |  |  |  |  |
 |         Self-⁠rated health | 0.27 (0.24, 0.30) | 0.14 (0.13, 0.16) | 0.21 (0.20, 0.23) | 0.19 (0.17, 0.20) | 0.26 (0.24, 0.27) | 0.26 (0.24, 0.28) |
 |         ADL difficulties | 0.14 (0.09, 0.19) | 0.09 (0.06, 0.11) | 0.19 (0.17, 0.22) | 0.16 (0.14, 0.19) | 0.14 (0.12, 0.17) | 0.16 (0.13, 0.19) |
-|         Walk time (log) | \- | 0.11 (0.07, 0.15) | 0.27 (0.22, 0.31) | 0.19 (0.15, 0.23) | 0.17 (0.13, 0.22) | 0.20 (0.15, 0.26) |
+|         Walk speed (log) | \- | -0.11 (-0.15, -0.07) | -0.27 (-0.31, -0.22) | -0.19 (-0.23, -0.15) | -0.17 (-0.22, -0.13) | -0.20 (-0.26, -0.15) |
 | **Race/⁠ethnicity** |  |  |  |  |  |  |
 |     *White* |  |  |  |  |  |  |
 |         Self-⁠rated health | 0.30 (0.27, 0.33) | 0.17 (0.15, 0.18) | 0.27 (0.26, 0.28) | 0.26 (0.24, 0.27) | 0.25 (0.24, 0.27) | 0.25 (0.24, 0.27) |
 |         ADL difficulties | 0.15 (0.11, 0.19) | 0.10 (0.08, 0.12) | 0.20 (0.18, 0.22) | 0.17 (0.15, 0.19) | 0.13 (0.11, 0.15) | 0.14 (0.11, 0.16) |
-|         Walk time (log) | \- | 0.12 (0.08, 0.15) | 0.24 (0.20, 0.28) | 0.18 (0.14, 0.22) | 0.15 (0.11, 0.19) | 0.16 (0.12, 0.20) |
+|         Walk speed (log) | \- | -0.12 (-0.15, -0.08) | -0.24 (-0.28, -0.20) | -0.18 (-0.22, -0.14) | -0.15 (-0.19, -0.11) | -0.16 (-0.20, -0.12) |
 |     *Black* |  |  |  |  |  |  |
 |         Self-⁠rated health | 0.17 (0.13, 0.22) | 0.15 (0.13, 0.17) | 0.16 (0.14, 0.18) | 0.16 (0.14, 0.18) | 0.19 (0.17, 0.22) | 0.21 (0.18, 0.24) |
 |         ADL difficulties | 0.08 (0.00, 0.16) | 0.09 (0.05, 0.12) | 0.14 (0.10, 0.17) | 0.12 (0.08, 0.15) | 0.11 (0.07, 0.15) | 0.12 (0.07, 0.17) |
-|         Walk time (log) | \- | 0.03 (-0.03, 0.10) | 0.14 (0.07, 0.21) | 0.10 (0.03, 0.17) | 0.08 (0.01, 0.15) | 0.11 (0.02, 0.20) |
+|         Walk speed (log) | \- | -0.03 (-0.10, 0.03) | -0.14 (-0.21, -0.07) | -0.10 (-0.17, -0.03) | -0.08 (-0.15, -0.01) | -0.11 (-0.20, -0.02) |
 |     *Hispanic/⁠other* |  |  |  |  |  |  |
 |         Self-⁠rated health | 0.15 (0.11, 0.19) | 0.11 (0.10, 0.13) | 0.14 (0.13, 0.16) | 0.14 (0.13, 0.16) | 0.18 (0.16, 0.20) | 0.19 (0.17, 0.21) |
 |         ADL difficulties | 0.15 (0.09, 0.21) | 0.09 (0.06, 0.12) | 0.16 (0.13, 0.19) | 0.12 (0.09, 0.16) | 0.10 (0.07, 0.13) | 0.12 (0.08, 0.16) |
-|         Walk time (log) | \- | 0.02 (-0.04, 0.07) | 0.16 (0.10, 0.22) | 0.08 (0.03, 0.14) | 0.06 (0.01, 0.11) | 0.07 (0.01, 0.13) |
+|         Walk speed (log) | \- | -0.02 (-0.07, 0.04) | -0.16 (-0.22, -0.10) | -0.08 (-0.14, -0.03) | -0.06 (-0.11, -0.01) | -0.07 (-0.13, -0.01) |
 | **Age** |  |  |  |  |  |  |
 |     *20-⁠39* |  |  |  |  |  |  |
 |         Self-⁠rated health | 0.21 (0.17, 0.25) | 0.14 (0.12, 0.16) | 0.17 (0.15, 0.19) | 0.13 (0.11, 0.15) | 0.20 (0.17, 0.22) | 0.16 (0.14, 0.18) |
 |         ADL difficulties | 0.02 (-0.08, 0.13) | 0.04 (-0.02, 0.10) | 0.12 (0.06, 0.17) | 0.07 (0.02, 0.12) | 0.06 (0.00, 0.13) | 0.06 (0.00, 0.11) |
-|         Walk time (log) | \- | \- | \- | \- | \- | \- |
+|         Walk speed (log) | \- | \- | \- | \- | \- | \- |
 |     *40-⁠59* |  |  |  |  |  |  |
 |         Self-⁠rated health | 0.28 (0.25, 0.32) | 0.19 (0.17, 0.21) | 0.25 (0.24, 0.27) | 0.22 (0.21, 0.24) | 0.29 (0.27, 0.31) | 0.29 (0.27, 0.31) |
 |         ADL difficulties | 0.18 (0.09, 0.27) | 0.09 (0.05, 0.14) | 0.17 (0.12, 0.21) | 0.12 (0.08, 0.17) | 0.15 (0.10, 0.19) | 0.17 (0.12, 0.22) |
-|         Walk time (log) | \- | 0.15 (0.10, 0.19) | 0.22 (0.17, 0.27) | 0.17 (0.13, 0.21) | 0.20 (0.16, 0.25) | 0.21 (0.16, 0.26) |
+|         Walk speed (log) | \- | -0.15 (-0.19, -0.10) | -0.22 (-0.27, -0.17) | -0.17 (-0.21, -0.13) | -0.20 (-0.25, -0.16) | -0.21 (-0.26, -0.16) |
 |     *60-⁠80* |  |  |  |  |  |  |
 |         Self-⁠rated health | 0.26 (0.22, 0.30) | 0.14 (0.13, 0.16) | 0.21 (0.20, 0.23) | 0.21 (0.20, 0.23) | 0.24 (0.22, 0.25) | 0.28 (0.26, 0.30) |
 |         ADL difficulties | 0.11 (0.08, 0.15) | 0.09 (0.07, 0.11) | 0.16 (0.14, 0.17) | 0.14 (0.12, 0.16) | 0.11 (0.10, 0.13) | 0.13 (0.11, 0.15) |
-|         Walk time (log) | \- | 0.09 (0.06, 0.12) | 0.21 (0.17, 0.25) | 0.14 (0.10, 0.17) | 0.14 (0.10, 0.17) | 0.16 (0.12, 0.20) |
+|         Walk speed (log) | \- | -0.09 (-0.12, -0.06) | -0.21 (-0.25, -0.17) | -0.14 (-0.17, -0.10) | -0.14 (-0.17, -0.10) | -0.16 (-0.20, -0.12) |
 
 *Coefficients are from linear regressions of healthspan-related
 characteristics on biological aging measures. Outcome variables were
-standardized to have M=0, SD=1 for analysis. Standardization was
-performed separately for men and women in the case of grip strength.
-Walk speed was log transformed prior to standardization to reduce skew.
-KDM Biological Age and Levine Phenotypic Age measures were differenced
-from chronological age for analysis (i.e. values = BA-CA). These
-differenced values were then standardized to have M=0, SD=1 separately
-for men and women within the analysis sample so that effect-sizes are
-denominated in terms of a sex-specific 1 SD unit increase in biological
-age advancement. Models included covariates for chronological age and
-sex. The original KDM Biological Age algorithm was projected onto data
-from NHANES 2007-2010 only because other NHANES IV waves did not include
-spirometry measurements. The original Levine Phenotypic Age algorithm
-was projected onto data from NHANES 1999-2010 and 2015-2023 only because
-the intervening waves did not include CRP measurements. Walk speed was
-measured only in NHANES 1999-2002 and is available only for participants
-aged 50 and older. Grip strength was measured only in NHANES 2011-2014.*
+standardized to have M=0, SD=1 for analysis. Walking was assessed with a
+20-ft timed walk (NHANES 1999-2002, age 50+) and log transformed prior
+to standardization to reduce skew. KDM Biological Age and Levine
+Phenotypic Age measures were differenced from chronological age for
+analysis (i.e. values = BA-CA). These differenced values were then
+standardized to have M=0, SD=1 separately for men and women within the
+analysis sample so that effect-sizes are denominated in terms of a
+sex-specific 1 SD unit increase in biological age advancement. Models
+included covariates for chronological age and sex. The original KDM
+Biological Age algorithm was projected onto data from NHANES 2007-2010
+only because other NHANES IV waves did not include spirometry
+measurements. The original Levine Phenotypic Age algorithm was projected
+onto data from NHANES 1999-2010 and 2015-2023 only because the
+intervening waves did not include CRP measurements.*
 
 </details>
 
-<img src="man/figures/README-table2_1.png" alt="" width="749" />
+<img src="man/figures/README-table2_1.png" alt="" width="751" />
 
 <details><summary>Copyable table</summary>
 
@@ -343,42 +345,42 @@ table2_md$n
 | **Full sample**           |       |          |          |               |        |        |
 |     Self-⁠rated health     | 7,885 |   35,339 |   36,343 |        35,339 | 35,339 | 35,339 |
 |     ADL difficulties      | 2,811 |   13,509 |   14,005 |        13,509 | 13,509 | 13,509 |
-|     Walk time (log)       |    \- |    3,529 |    3,608 |         3,529 |  3,529 |  3,529 |
+|     Walk speed (log)      |    \- |    3,529 |    3,608 |         3,529 |  3,529 |  3,529 |
 | **Sex**                   |       |          |          |               |        |        |
 |     *Men*                 |       |          |          |               |        |        |
 |         Self-⁠rated health | 3,973 |   17,168 |   17,585 |        17,168 | 17,168 | 17,168 |
 |         ADL difficulties  | 1,406 |    6,715 |    6,922 |         6,715 |  6,715 |  6,715 |
-|         Walk time (log)   |    \- |    1,768 |    1,798 |         1,768 |  1,768 |  1,768 |
+|         Walk speed (log)  |    \- |    1,768 |    1,798 |         1,768 |  1,768 |  1,768 |
 |     *Women*               |       |          |          |               |        |        |
 |         Self-⁠rated health | 3,912 |   18,171 |   18,758 |        18,171 | 18,171 | 18,171 |
 |         ADL difficulties  | 1,405 |    6,794 |    7,083 |         6,794 |  6,794 |  6,794 |
-|         Walk time (log)   |    \- |    1,761 |    1,810 |         1,761 |  1,761 |  1,761 |
+|         Walk speed (log)  |    \- |    1,761 |    1,810 |         1,761 |  1,761 |  1,761 |
 | **Race/⁠ethnicity**        |       |          |          |               |        |        |
 |     *White*               |       |          |          |               |        |        |
 |         Self-⁠rated health | 3,801 |   17,387 |   17,802 |        17,387 | 17,387 | 17,387 |
 |         ADL difficulties  | 1,536 |    7,256 |    7,467 |         7,256 |  7,256 |  7,256 |
-|         Walk time (log)   |    \- |    2,098 |    2,123 |         2,098 |  2,098 |  2,098 |
+|         Walk speed (log)  |    \- |    2,098 |    2,123 |         2,098 |  2,098 |  2,098 |
 |     *Black*               |       |          |          |               |        |        |
 |         Self-⁠rated health | 1,397 |    6,299 |    6,538 |         6,299 |  6,299 |  6,299 |
 |         ADL difficulties  |   501 |    2,354 |    2,484 |         2,354 |  2,354 |  2,354 |
-|         Walk time (log)   |    \- |      524 |      546 |           524 |    524 |    524 |
+|         Walk speed (log)  |    \- |      524 |      546 |           524 |    524 |    524 |
 |     *Hispanic/⁠other*      |       |          |          |               |        |        |
 |         Self-⁠rated health | 2,687 |   11,653 |   12,003 |        11,653 | 11,653 | 11,653 |
 |         ADL difficulties  |   774 |    3,899 |    4,054 |         3,899 |  3,899 |  3,899 |
-|         Walk time (log)   |    \- |      907 |      939 |           907 |    907 |    907 |
+|         Walk speed (log)  |    \- |      907 |      939 |           907 |    907 |    907 |
 | **Age**                   |       |          |          |               |        |        |
 |     *20-⁠39*               |       |          |          |               |        |        |
 |         Self-⁠rated health | 2,864 |   11,445 |   11,782 |        11,445 | 11,445 | 11,445 |
 |         ADL difficulties  |   298 |    1,286 |    1,337 |         1,286 |  1,286 |  1,286 |
-|         Walk time (log)   |    \- |       \- |       \- |            \- |     \- |     \- |
+|         Walk speed (log)  |    \- |       \- |       \- |            \- |     \- |     \- |
 |     *40-⁠59*               |       |          |          |               |        |        |
 |         Self-⁠rated health | 2,830 |   11,106 |   11,379 |        11,106 | 11,106 | 11,106 |
 |         ADL difficulties  |   497 |    2,092 |    2,180 |         2,092 |  2,092 |  2,092 |
-|         Walk time (log)   |    \- |      990 |    1,016 |           990 |    990 |    990 |
+|         Walk speed (log)  |    \- |      990 |    1,016 |           990 |    990 |    990 |
 |     *60-⁠80*               |       |          |          |               |        |        |
 |         Self-⁠rated health | 2,191 |   12,004 |   12,330 |        12,004 | 12,004 | 12,004 |
 |         ADL difficulties  | 2,016 |    9,319 |    9,620 |         9,319 |  9,319 |  9,319 |
-|         Walk time (log)   |    \- |    2,091 |    2,134 |         2,091 |  2,091 |  2,091 |
+|         Walk speed (log)  |    \- |    2,091 |    2,134 |         2,091 |  2,091 |  2,091 |
 
 </details>
 

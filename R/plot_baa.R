@@ -29,6 +29,10 @@ make_plot = function(axis_type, comp_df, dat, label,
   layout_height = c(rep(10, nrow(layout_mat) - 1), 3)
   layout_widths = c(3, rep(10, ncol(layout_mat) - 1))
 
+  # restore the user's graphics settings (par and layout) when the function exits
+  oldpar = graphics::par(no.readonly = TRUE)
+  on.exit(graphics::par(oldpar), add = TRUE)
+
   par(cex = 1, mar = rep(.35, 4), oma = rep(0, 4),
       xaxt = 'n', yaxt = 'n', lend = 1, ljoin = 1)
 
