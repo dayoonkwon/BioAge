@@ -611,3 +611,4 @@ summary(newdata %>% filter(fu==0) %>% select(kdm, phenoage, hd, hd_log))
 #>  Max.   :52.50   Max.   :51.71   Max.   :8.1349   Max.   :7.967  
 #>  NAs    :13      NAs    :13      NAs    :13       NAs    :13
 ```
+
