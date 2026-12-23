@@ -68,7 +68,6 @@ phenoage_calc = function (data, biomarkers, fit = NULL, orig = FALSE) {
 
     m_n = -(exp(120 * coef[1,]) - 1)
     m_d = coef[1,]
-    m = 1 - exp((m_n * exp(xb)) / m_d)
 
     gom_age = flexsurvreg(surv_form("age"), data = dat, dist="gompertz")
     coef_age = as.data.frame(gom_age$coefficients)
@@ -100,24 +99,23 @@ phenoage_calc = function (data, biomarkers, fit = NULL, orig = FALSE) {
     rm(r); rm(x)
 
     xb = apply(n1, 2, sum) + coef[2,]
-    m = 1 - exp((m_n * exp(xb)) / m_d)
 
   }
 
+  #the mortality probability is m = 1 - exp(m_n * exp(xb) / m_d), so log(1 - m) = m_n * exp(xb) / m_d
+  #use this directly: m itself rounds to 1 (or 0) for extreme xb and the result would be infinite
   if (orig == TRUE) {
 
     xb_orig = -19.90667 + (-0.03359355 * dat$albumin_gL) + (0.009506491 * dat$creat_umol) + (0.1953192 * dat$glucose_mmol) +
       (0.09536762 * dat$lncrp) + (-0.01199984 * dat$lymph) + (0.02676401 * dat$mcv) + (0.3306156 * dat$rdw)+
       (0.001868778 * dat$alp) + (0.05542406 * dat$wbc) + (0.08035356 * dat$age)
 
-    m_orig = 1 - (exp((-1.51714 * exp(xb_orig)) / 0.007692696))
-
-    dat$phenoage0 = ((log(-.0055305 * (log(1 - m_orig))) / .090165) + 141.50225)
+    dat$phenoage0 = ((log(.0055305 * 1.51714 / 0.007692696) + xb_orig) / .090165) + 141.50225
     dat$phenoage_advance0 = dat$phenoage0 - dat$age
 
   }
 
-  dat$phenoage = ((log(BA_n * (log(1 - m))) / BA_d) + BA_i); nobs = sum(!is.na(dat$phenoage))
+  dat$phenoage = ((log(BA_n * (m_n / m_d)) + xb) / BA_d) + BA_i; nobs = sum(!is.na(dat$phenoage))
   dat$phenoage_advance = dat$phenoage - dat$age
 
   fit = list(coef = coef, m_n = m_n, m_d = m_d, BA_n = BA_n, BA_d = BA_d, BA_i = BA_i, nobs=nobs)
